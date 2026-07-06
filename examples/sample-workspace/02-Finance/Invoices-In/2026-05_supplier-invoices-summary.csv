@@ -1,0 +1,20 @@
+source_file,document_type,date,vendor,category,amount_before_vat,vat,total_amount,payment_method,confidence,review_flag,notes
+2026-05-12_bank-statement.csv,invoice_in,2026-05-05,Asia Steel Supply,Raw Material,91588.79,6411.21,98000.00,bank_transfer,high,no,PO SUS316 sheet ล็อตใหม่
+2026-05-15_bank-statement.csv,invoice_in,2026-05-10,Premium Packaging,Packaging,16822.43,1177.57,18000.00,bank_transfer,high,no,กล่องพรีเมียม 1,000 กล่อง
+2026-05-23_bank-statement.csv,invoice_in,2026-05-18,Lazer Mark Solution,Service,7943.93,556.07,8500.00,bank_transfer,high,no,สกรีนเลเซอร์ล็อตพ.ค.
+2026-05-26_bank-statement.csv,expense,2026-05-01,CPN Office,Office Rent,42056.07,2943.93,45000.00,auto_debit,high,no,ค่าเช่าออฟฟิศเดือน พ.ค.
+2026-05-28_bank-statement.csv,payroll,2026-05-28,VAVAC Payroll,Payroll,172897.20,12102.80,185000.00,bank_transfer,high,no,เงินเดือน 5 คน
+2026-05-30_bank-statement.csv,expense,2026-05-30,MEA,Utility,4485.98,314.02,4800.00,auto_debit,high,no,ค่าไฟออฟฟิศ
+2026-05-30_bank-statement.csv,expense,2026-05-30,AIS Business,Utility,2056.07,143.93,2200.00,auto_debit,high,no,ค่าเน็ตบริษัท
+2026-05-31_bank-statement.csv,invoice_in,2026-05-25,GMT Marketing Agency,Marketing,23364.49,1635.51,25000.00,bank_transfer,high,no,marketing retainer
+2026-05-31_bank-statement.csv,expense,2026-05-31,Facebook,Marketing Ads,29906.54,2093.46,32000.00,credit_card,high,no,ค่าโฆษณา Facebook พ.ค.
+2026-05-31_bank-statement.csv,expense,2026-05-31,Google,Marketing Ads,16822.43,1177.57,18000.00,credit_card,high,no,ค่าโฆษณา Google พ.ค.
+2026-05-31_bank-statement.csv,expense,2026-05-31,AIA,Insurance,11214.95,785.05,12000.00,bank_transfer,high,no,ประกันออฟฟิสรายปี
+receipts/2026-05-01_receipt_fuel.md,receipt,2026-05-01,PTT Station,Logistics Fuel,1401.87,98.13,1500.00,cash,high,no,เติมน้ำมันรถส่งของ
+receipts/2026-05-03_receipt_office.md,receipt,2026-05-03,OfficeMate,Office Supply,4672.90,327.10,5000.00,credit_card,high,no,ซื้ออุปกรณ์ออฟฟิศ
+receipts/2026-05-08_receipt_lunch.md,receipt,2026-05-08,The Zen Cafe,Entertainment,3738.32,261.68,4000.00,credit_card,high,no,เลี้ยงลูกค้า B2B
+receipts/2026-05-15_receipt_shipping.md,receipt,2026-05-15,Kerry Express,Logistics,14018.69,981.31,15000.00,bank_transfer,high,review,ค่าจัดส่ง Flash Sale TikTok คืนเดียว 400 ออเดอร์ — เกิน threshold 15,000
+receipts/2026-05-20_receipt_supplies.md,receipt,2026-05-20,Office Depot,Office Supply,2803.74,196.26,3000.00,credit_card,high,no,ซื้อกระดาษ print ใบเสนอราคา
+receipts/2026-05-22_receipt_parking.md,receipt,2026-05-22,CP Parking,Misc,140.19,9.81,150.00,cash,medium,no,ค่าจอดรถธรรมดา
+receipts/2026-05-25_receipt_sample.md,receipt,2026-05-25,VAVAC Sample,Sample Cost,1401.87,98.13,1500.00,bank_transfer,high,no,ส่งขวดตัวอย่างให้ อมระ คอร์ปอเรชั่น 2 ใบ
+receipts/2026-05-28_receipt_team-lunch.md,receipt,2026-05-28,The Zen Cafe,Team Welfare,4672.90,327.10,5000.00,credit_card,high,no,ทีมมาร์กเก็ตติ้ง kickoff meeting

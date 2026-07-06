@@ -1,0 +1,27 @@
+bank_date,bank_description,bank_amount,matched_document,match_type,match_confidence,status,review_flag,notes
+2026-05-04,TRUE DIGITAL GROUP TD-PO-2026-04-022,46000.00,VVC-2026-04-001,invoice_out,high,matched,no,ลูกค้าชำระเต็มจำนวนตรงเทอม
+2026-05-08,SIAM WELLNESS GROUP SW-PO-2026-05-018 DEPOSIT,44500.00,VVC-2026-05-002,invoice_out_partial,high,matched,no,50% ก่อนเริ่มผลิต
+2026-05-10,SHOPEE SETTLEMENT WEEK 19,180000.00,,settlement_shopee,high,matched,no,ยอด Shopee สัปดาห์ที่ 19
+2026-05-12,ASIA STEEL SUPPLY INV-AS-2026-045,-98000.00,INV-AS-2026-045,invoice_in,high,matched,no,จ่าย supplier เหล็ก SUS316
+2026-05-14,LAZADA SETTLEMENT WEEK 20,128000.00,,settlement_lazada,high,matched,no,ยอด Lazada สัปดาห์ที่ 20
+2026-05-15,PREMIUM PACKAGING INV-PP-2026-032,-18000.00,INV-PP-2026-032,invoice_in,high,matched,no,จ่าย supplier กล่อง
+2026-05-17,SHOPEE SETTLEMENT WEEK 20,210000.00,,settlement_shopee,high,matched,no,ยอด Shopee สัปดาห์ที่ 20
+2026-05-18,SHOPEE FEE CAMPAIGN 5.5,-32000.00,,fee_shopee,high,matched,no,ค่าธรรมเนียมแคมเปญ 5.5
+2026-05-19,TIKTOK SHOP SETTLEMENT,156000.00,,settlement_tiktok,high,matched,no,ยอด TikTok ครึ่งเดือน
+2026-05-20,WEBSITE STRIPE PAYOUT,32000.00,,settlement_website,medium,matched,review,ยอดเว็บต่ำกว่าคาด อาจเกี่ยวกับ payment gateway ค้าง
+2026-05-22,LAZADA SETTLEMENT WEEK 21,95000.00,,settlement_lazada,high,matched,no,ยอด Lazada สัปดาห์ที่ 21
+2026-05-23,LAZER MARK SOLUTION INV-LM-2026-018,-8500.00,INV-LM-2026-018,invoice_in,high,matched,no,จ่าย supplier สกรีนเลเซอร์
+2026-05-24,SHOPEE SETTLEMENT WEEK 21,165000.00,,settlement_shopee,high,matched,no,ยอด Shopee สัปดาห์ที่ 21
+2026-05-26,OFFICE RENT MAY 2026,-45000.00,,expense_rent,high,matched,no,ค่าเช่าออฟฟิศ
+2026-05-28,PAYROLL MAY 2026,-185000.00,,expense_payroll,high,matched,no,เงินเดือน 5 คน
+2026-05-29,SHOPEE SETTLEMENT WEEK 22,135000.00,,settlement_shopee,high,matched,no,ยอด Shopee สัปดาห์ที่ 22
+2026-05-30,ELECTRIC BILL OFFICE,-4800.00,,expense_utility,high,matched,no,ค่าไฟออฟฟิศ
+2026-05-30,INTERNET BIZ,-2200.00,,expense_utility,high,matched,no,ค่าเน็ตบริษัท
+2026-05-31,TIKTOK SHOP SETTLEMENT,124000.00,,settlement_tiktok,high,matched,no,ยอด TikTok ครึ่งหลังเดือน
+2026-05-31,UNKNOWN DEPOSIT 00234,8000.00,,unknown,low,unmatched,review,ไม่มีเอกสารอ้างอิง ต้องตรวจสอบ
+2026-05-31,GMT MARKETING AGENCY FEE,-25000.00,INV-GMT-2026-005,invoice_in,high,matched,no,จ่าย marketing agency
+2026-05-31,SHOPEE FEE MONTHLY COMMISSION,-28000.00,,fee_shopee,high,matched,no,ค่าธรรมเนียมรายเดือน
+2026-05-31,SIAM WELLNESS GROUP FINAL,44500.00,VVC-2026-05-002,invoice_out_partial,medium,pending,review,ลูกค้าแจ้งโอน 26 มิ.น. แต่เงินเข้า 31 พ.ค. — ยอดตรง แต่วันที่เอกสารที่แจ้งต่างจากวันที่เงินเข้า
+2026-05-31,FACEBOOK ADS MAY,-32000.00,,expense_ads,high,matched,no,ค่าโฆษณา Facebook
+2026-05-31,GOOGLE ADS MAY,-18000.00,,expense_ads,high,matched,no,ค่าโฆษณา Google
+2026-05-31,INSURANCE OFFICE YEARLY,-12000.00,,expense_insurance,high,matched,no,ประกันออฟฟิสรายปี

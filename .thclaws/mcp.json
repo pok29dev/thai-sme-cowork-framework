@@ -1,0 +1,31 @@
+{
+  "name": "thai-sme-owner-cowork-framework",
+  "version": "1.0.0",
+  "connectors": {
+    "gmail": {
+      "enabled": false,
+      "mode": "draft-first"
+    },
+    "google_drive": {
+      "enabled": false,
+      "mode": "read-only-first"
+    },
+    "google_calendar": {
+      "enabled": false,
+      "mode": "read-only"
+    },
+    "slack": {
+      "enabled": false,
+      "mode": "read-only-first"
+    },
+    "microsoft_365": {
+      "enabled": false,
+      "mode": "read-only-first"
+    },
+    "notion": {
+      "enabled": false,
+      "mode": "read-only-first"
+    }
+  },
+  "notes": "Enable connectors only after data-risk review. Start read-only, then upgrade to draft/create mode with approval gates."
+}

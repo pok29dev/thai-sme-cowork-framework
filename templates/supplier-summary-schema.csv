@@ -1,0 +1,1 @@
+source_file,supplier,invoice_no,invoice_date,due_date,currency,amount_before_tax,tax,total_amount,status,review_flag,notes

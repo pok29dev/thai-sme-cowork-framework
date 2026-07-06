@@ -1,0 +1,56 @@
+{
+  "package": "thai-sme-owner-cowork-framework",
+  "version": "1.2.0",
+  "permission_mode": "ask",
+  "default_language": "th",
+  "artifact_dir": "09-Outputs",
+  "log_dir": "09-Outputs/Logs",
+  "approval_ledger": "09-Outputs/Logs/approvals.json",
+  "approval_required_for": [
+    "send_external_email",
+    "file_delete",
+    "file_move",
+    "file_rename",
+    "file_overwrite",
+    "bulk_file_operation",
+    "finance_finalization",
+    "legal_tax_hr_decision",
+    "personal_data_processing"
+  ],
+  "quality_review": {
+    "thai_business_output": true,
+    "external_facing_output": true,
+    "checklist": ".thclaws/hooks/thai-quality-review.md",
+    "max_revise_rounds": 1
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .thclaws/hooks/scripts/approval_gate.py"
+          }
+        ]
+      }
+    ]
+  },
+  "close_month": {
+    "checkpoint_after": "reconcile-bank",
+    "unmatched_threshold_pct": 15,
+    "unmatched_threshold_count": 3,
+    "max_checkpoint_redo_rounds": 1
+  },
+  "subagents": {
+    "registry_dir": ".thclaws/agents",
+    "orchestrator": "sme-owner-orchestrator",
+    "specialists": [
+      "customer-success-operator",
+      "finance-operator",
+      "marketing-operator",
+      "ops-file-manager"
+    ],
+    "max_redispatch_rounds": 1
+  }
+}

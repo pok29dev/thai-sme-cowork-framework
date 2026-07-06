@@ -1,0 +1,13 @@
+source_file,supplier,invoice_no,invoice_date,due_date,currency,amount_before_tax,tax,total_amount,status,review_flag,notes
+2026-05_supplier-invoices-summary.csv,Asia Steel Supply,INV-AS-2026-045,2026-05-05,2026-05-12,THB,91588.79,6411.21,98000.00,paid,no,PO SUS316 sheet ล็อตใหม่
+2026-05_supplier-invoices-summary.csv,Premium Packaging,INV-PP-2026-032,2026-05-10,2026-05-15,THB,16822.43,1177.57,18000.00,paid,no,กล่องพรีเมียม 1,000 กล่อง
+2026-05_supplier-invoices-summary.csv,Lazer Mark Solution,INV-LM-2026-018,2026-05-18,2026-05-23,THB,7943.93,556.07,8500.00,paid,no,สกรีนเลเซอร์ล็อตพ.ค.
+2026-05_supplier-invoices-summary.csv,GMT Marketing Agency,INV-GMT-2026-005,2026-05-25,2026-05-31,THB,23364.49,1635.51,25000.00,paid,no,marketing retainer
+2026-05_supplier-invoices-summary.csv,CPN Office,LEASE-2026-CPN-001,2026-05-01,2026-05-05,THB,42056.07,2943.93,45000.00,paid,no,ค่าเช่าออฟฟิศรายเดือน
+2026-05_supplier-invoices-summary.csv,AIA Insurance,INS-2026-AIA-001,2026-05-31,2026-06-05,THB,11214.95,785.05,12000.00,paid,no,ประกันออฟฟิสรายปี
+2026-05_supplier-invoices-summary.csv,Facebook Ads,FB-2026-MAY,2026-05-31,2026-06-05,THB,29906.54,2093.46,32000.00,paid,no,ค่าโฆษณา Facebook พ.ค.
+2026-05_supplier-invoices-summary.csv,Google Ads,GG-2026-MAY,2026-05-31,2026-06-05,THB,16822.43,1177.57,18000.00,paid,no,ค่าโฆษณา Google พ.ค.
+2026-05_supplier-invoices-summary.csv,PTT Station,PTT-2026-05-01-001234,2026-05-01,2026-05-01,THB,1401.87,98.13,1500.00,paid,no,เติมน้ำมันรถส่งของ
+2026-05_supplier-invoices-summary.csv,Kerry Express,KE-2026-05-15-BATCH087,2026-05-15,2026-05-15,THB,14018.69,981.31,15000.00,paid,review,ค่าจัดส่ง Flash Sale TikTok เกิน 15,000
+2026-05_supplier-invoices-summary.csv,AIS Business,AIS-BIZ-2026-05,2026-05-30,2026-06-05,THB,2056.07,143.93,2200.00,paid,no,ค่าเน็ตบริษัท
+2026-05_supplier-invoices-summary.csv,MEA,ELEC-2026-05,2026-05-30,2026-06-05,THB,4485.98,314.02,4800.00,paid,no,ค่าไฟออฟฟิศ

@@ -1,0 +1,8 @@
+sku,description,on_hand,reorder_point,lead_time_days,sales_may_2026,inventory_value_thb,status
+VVC-S-BLK,500ml Classic Black,0,80,14,480,0,out_of_stock
+VVC-S-OBL,500ml Ocean Blue,0,80,14,380,0,out_of_stock
+VVC-S-PPK,500ml Pastel Pink,180,80,14,220,82800,normal
+VVC-M-BLK,750ml Classic Black,60,40,14,90,33600,normal
+VVC-M-OBL,750ml Ocean Blue,40,40,14,30,22400,low
+VVC-L-BLK,1000ml Classic Black,90,40,14,120,59400,normal
+VVC-L-MNT,1000ml Mint Green,400,40,0,25,264000,dead_stock

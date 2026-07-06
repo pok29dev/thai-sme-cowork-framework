@@ -1,0 +1,87 @@
+{
+  "name": "thai-sme-owner-cowork-framework",
+  "title": "Thai SME Owner Cowork Framework",
+  "version": "1.2.0",
+  "description": "AI Agent OS / Skill package for Thai SME owners: finance, customers, documents, marketing, operations, and executive reporting.",
+  "language": [
+    "th",
+    "en"
+  ],
+  "target_users": [
+    "เจ้าของกิจการ SME",
+    "ผู้จัดการร้าน",
+    "ทีม back office ขนาดเล็ก",
+    "ที่ปรึกษาธุรกิจ SME"
+  ],
+  "principles": [
+    "draft-first",
+    "read-only by default",
+    "human approval for risky actions",
+    "Thai-first business workflow",
+    "artifact output over chat answer",
+    "skill chaining for repeatable operations"
+  ],
+  "core_packages": [
+    "thai-core",
+    "thai-office",
+    "thai-finance",
+    "thai-sales",
+    "thai-marketing",
+    "thai-support",
+    "thai-operations"
+  ],
+  "default_permission_mode": "ask",
+  "risk_model": {
+    "low": "content drafts, file summaries, internal notes",
+    "medium": "quotations, client briefs, reports, file operations",
+    "high": "bank reconciliation, month-end close, customer email sending, legal/tax/financial decisions",
+    "critical": "regulated professional decisions; advisory only"
+  },
+  "commands": [
+    "/setup-business",
+    "/morning-brief",
+    "/client-brief",
+    "/quotation",
+    "/expense-report",
+    "/close-month",
+    "/competitor-scan",
+    "/monthly-report",
+    "/organize-files",
+    "/review-logs"
+  ],
+  "skills": [
+    "setup-business",
+    "morning-brief",
+    "client-brief",
+    "quotation-generator",
+    "expense-report",
+    "bank-reconciliation",
+    "monthly-report",
+    "competitor-scan",
+    "organize-files",
+    "customer-email-update",
+    "supplier-summary",
+    "review-logs"
+  ],
+  "agents": [
+    "sme-owner-orchestrator",
+    "customer-success-operator",
+    "finance-operator",
+    "marketing-operator",
+    "ops-file-manager"
+  ],
+  "context_files": {
+    "agent_rules": "AGENTS.md",
+    "business_context": "BUSINESS_CONTEXT.md",
+    "folder_context": "CONTEXT.md",
+    "kms_dir": ".thclaws/kms/",
+    "kms_templates_dir": ".thclaws/templates/",
+    "setup_guide": "SETUP-GUIDE.md"
+  },
+  "changelog": [
+    "1.0.1: Rename the previous editable business context file to BUSINESS_CONTEXT.md. AGENTS.md remains the only root agent instruction file.",
+    "1.1.0: Agents in .thclaws/agents/ now have real name/description/tools frontmatter and an explicit delegation/operating loop (not prose-only). Approval gate is now enforced by a real PreToolUse hook (.thclaws/hooks/scripts/approval_gate.py) backed by an approval ledger, not just a convention. Thai quality review is now a bounded Generate->Review->Revise loop (max 1 revise round). Finance skills (quotation-generator, expense-report, bank-reconciliation, supplier-summary) gained an independent arithmetic-verification step. expense-report/bank-reconciliation/organize-files gained a capped (1-round) exception-resolution loop. /close-month now has a hard checkpoint after bank reconciliation with configurable thresholds (.thclaws/settings.json -> close_month) instead of running all 8 steps blind. Added review-logs skill/command: a weekly improvement-feedback loop that reads 09-Outputs/Logs and proposes (never auto-applies) KMS/BUSINESS_CONTEXT updates. Deduplicated commands/skills: .thclaws/commands/ and .thclaws/skills/ are now the single canonical source; the root-level commands/ and skills/ folders and workflows/*.md are now thin stubs/pointers instead of full copies. Added Recurring Automation guidance for scheduling periodic commands.",
+    "1.1.1: Removed the deprecated root-level commands/ and skills/ duplicate folders entirely (previously kept as redirect stubs). .thclaws/commands/ and .thclaws/skills/ are now the only copies.",
+    "1.2.0: Moved all blank KMS templates from .thclaws/kms/ to .thclaws/templates/; .thclaws/kms/ now holds only filled-in business knowledge (kms/index.md lists the expected files). Added setup-business skill + /setup-business command: first-run onboarding that interviews the owner (optionally pre-filling from documents in 08-Inbox/), creates real KMS files from the templates, and produces a setup-readiness report. Added SETUP-GUIDE.md: human how-to-setup guide covering data preparation, the 5 interview phases, workspace creation, first-workflow rollout order, and a go-live checklist. Moved the demo workspace (fictional VVC business) from workspace/ to examples/sample-workspace/ with a README marking it as demo/reference data — real workspaces are created fresh from WORKSPACE-SETUP.md via /setup-business."
+  ]
+}
