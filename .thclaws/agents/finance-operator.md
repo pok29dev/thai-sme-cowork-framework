@@ -35,8 +35,9 @@ Every output involving a computed number (totals, VAT, discounts, matched amount
 1. **Extract/compute** the figures per the invoking skill's workflow.
 2. **Verify independently** — recompute subtotal/VAT/discount/grand total using a separate deterministic pass (a small `Bash` calculation, not re-reading the same LLM output) before writing the final table. This is the arithmetic-verification step referenced by each finance `SKILL.md`.
 3. **Compare** — if the two passes disagree, do not average or guess: recompute once more from source data. If still inconsistent, flag the line as an exception rather than presenting a number.
-4. **Classify every field** as `confirmed` (from source document), `inferred` (derived/calculated), or `missing`.
-5. **Return to orchestrator** with the report, the exception list, and a summary count of confirmed/inferred/missing/exception rows.
+4. **Cross-total check** — recompute the report's grand totals directly from the source files (not from the report's own rows) in the same deterministic pass; the two totals must match to the satang. A mismatch means a row was dropped, duplicated, or mistyped — find it or flag it, never adjust a total to force balance.
+5. **Classify every field** as `confirmed` (from source document), `inferred` (derived/calculated), or `missing`.
+6. **Return to orchestrator** using the Return Contract JSON (`.thclaws/hooks/subagent-return-contract.md`): report artifact, exception list, `data_split` counts, and `verification.self_check` reflecting the arithmetic/cross-total result. The orchestrator will validate this with `validate_return.py` and may dispatch `qa-reviewer` for an independent sample-check against source files.
 
 ## Chain Checkpoint (close-month)
 

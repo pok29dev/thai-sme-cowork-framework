@@ -1,10 +1,16 @@
 # Thai Quality Review Hook
 
 Run this review for every external-facing Thai document, as an explicit
-**Generate → Review → Revise** loop inside the producing skill/subagent —
-not a step that can be silently skipped. This one is a semantic/judgment
-check, so unlike the approval gate it stays model-executed rather than a
-deterministic script; the loop bound below is what keeps it from stalling.
+**Generate → Review → Revise** loop — not a step that can be silently skipped.
+This one is a semantic/judgment check, so unlike the approval gate it stays
+model-executed rather than a deterministic script; the loop bound below is
+what keeps it from stalling.
+
+**Who reviews (v1.3.0):** the producing subagent runs this checklist once as a
+self-check (first-pass filter), but the review that counts for delivery is run
+by the independent `qa-reviewer` subagent dispatched by the orchestrator —
+never the producer reviewing its own final output. qa-reviewer also pairs this
+checklist with a deterministic `pii_scan.py` pass.
 
 ## Checklist
 

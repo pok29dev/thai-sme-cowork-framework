@@ -14,14 +14,20 @@
 
 ## thClaws (canonical — edit here, not the root-level duplicates)
 
-- `.thclaws/agents/` — real subagents (`name`/`description`/`tools` frontmatter + operating loop): `sme-owner-orchestrator`, `customer-success-operator`, `finance-operator`, `marketing-operator`, `ops-file-manager`
+- `.thclaws/agents/` — real subagents (`name`/`description`/`tools` frontmatter + operating loop): `sme-owner-orchestrator`, `customer-success-operator`, `finance-operator`, `marketing-operator`, `ops-file-manager`, `qa-reviewer` (independent Layer-B verifier)
 - `.thclaws/commands/` — slash command specs, single source of truth (includes `/setup-business`, `/review-logs`)
 - `.thclaws/skills/` — reusable skill folders with `SKILL.md`, each with a verify/exception-resolution loop where relevant (includes `setup-business`, `review-logs`)
 - `.thclaws/kms/` — filled-in business knowledge (real data, created by `/setup-business`; `index.md` lists expected files)
 - `.thclaws/templates/` — blank KMS templates (`business-context`, `finance-rules`, `pricing-policy`, `tone-of-voice`, `customer`) — source material for `/setup-business`; never fill these in directly
-- `.thclaws/hooks/` — approval gate (real `PreToolUse` enforcement) and Thai quality review (bounded revise loop) patterns
-  - `.thclaws/hooks/scripts/approval_gate.py` — the actual enforcement script
-- `.thclaws/settings.json` — settings, hook wiring, approval ledger path, close-month checkpoint thresholds
+- `.thclaws/hooks/` — approval gate (real `PreToolUse` enforcement v2), Thai quality review (bounded revise loop), and `subagent-return-contract.md` (Layer-A return schema)
+  - `.thclaws/hooks/scripts/approval_gate.py` — enforcement hook: default-deny Bash, MCP coverage, owner-only ledger
+  - `.thclaws/hooks/scripts/approve.py` — owner-run approval CLI (TTL, single-use, revoke) — agent hard-blocked from running it
+  - `.thclaws/hooks/scripts/validate_return.py` — Layer-A contract validator for subagent returns
+  - `.thclaws/hooks/scripts/verify_file_plan.py` — pre/post verifier for bulk file operations (`plan.json`)
+  - `.thclaws/hooks/scripts/pii_scan.py` — Thai PII scanner for external-facing drafts
+- `.thclaws/approvals/` — owner-only approval ledger (`approvals.json`) — agent ห้ามเขียนเด็ดขาด (hook hard-block)
+- `.thclaws/evals/` — golden fixtures + `run_evals.py` (deterministic runner) + agent-in-the-loop eval criteria
+- `.thclaws/settings.json` — settings, hook wiring, approval ledger path + TTL, verification config, close-month checkpoint thresholds
 - `.thclaws/mcp.json` — connector policy placeholder
 
 ## Workflows (thin narrative pointers — full specs live in `.thclaws/commands/`)

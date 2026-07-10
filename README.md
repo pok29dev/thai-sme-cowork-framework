@@ -62,11 +62,13 @@ Real, invokable subagents live in `.thclaws/agents/` (each has `name`/`descripti
 | `finance-operator` | quotations, expense reports, bank reconciliation, close-month chain |
 | `marketing-operator` | competitor scans, market/content drafts |
 | `ops-file-manager` | file inventory, classification, move/rename planning |
+| `qa-reviewer` | independent verification of other subagents' artifacts (Layer B) |
 
 ## Real Enforcement, Not Just Instructions
 
-- **Approval gate:** `.thclaws/hooks/scripts/approval_gate.py`, wired as a `PreToolUse` hook in `.thclaws/settings.json`. It structurally blocks risky `Bash`/`Write`/`Edit` calls unless a matching record exists in `09-Outputs/Logs/approvals.json`. See `.thclaws/hooks/approval-gate.md`.
-- **Thai quality review:** a bounded Generate → Review → Revise loop (`max_revise_rounds: 1`) run inside each customer-facing skill/subagent, not left to memory. See `.thclaws/hooks/thai-quality-review.md`.
+- **Approval gate (v2):** `.thclaws/hooks/scripts/approval_gate.py`, wired as a `PreToolUse` hook in `.thclaws/settings.json` (matcher includes `mcp__.*`). Default-deny Bash policy; blocks risky calls unless the owner has granted a scoped, time-limited approval by running `approve.py` in their own terminal. The ledger (`.thclaws/approvals/`) is hard-blocked from the agent — no self-approve. See `.thclaws/hooks/approval-gate.md`.
+- **Two-layer subagent verification:** every delegated task returns a Return Contract JSON validated by `validate_return.py` (Layer A), and external-facing / Medium+ risk artifacts are reviewed by the independent `qa-reviewer` subagent (Layer B). See `.thclaws/hooks/subagent-return-contract.md`.
+- **Thai quality review:** a bounded Generate → Review → Revise loop (`max_revise_rounds: 1`); the delivery-gating review is run by `qa-reviewer`, not the producer. See `.thclaws/hooks/thai-quality-review.md`.
 - **Finance verify loop:** every finance skill recomputes totals independently before presenting them — see the "Verify" step in each `.thclaws/skills/*/SKILL.md`.
 - **Close-month checkpoint:** the reconciliation step in `/close-month` is a hard stop, not just another chain step — see `.thclaws/commands/close-month.md`.
 

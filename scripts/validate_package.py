@@ -16,6 +16,13 @@ required = [
     ".thclaws/settings.json",
     ".thclaws/mcp.json",
     ".thclaws/hooks/scripts/approval_gate.py",
+    ".thclaws/hooks/scripts/approve.py",
+    ".thclaws/hooks/scripts/validate_return.py",
+    ".thclaws/hooks/scripts/verify_file_plan.py",
+    ".thclaws/hooks/scripts/pii_scan.py",
+    ".thclaws/hooks/subagent-return-contract.md",
+    ".thclaws/agents/qa-reviewer.md",
+    ".thclaws/evals/run_evals.py",
 ]
 
 required_dirs = [
@@ -52,8 +59,8 @@ except Exception as e:
 
 # --- Agents: must be real subagents (frontmatter with name/description/tools) ---
 agent_files = sorted((ROOT / ".thclaws/agents").glob("*.md"))
-if len(agent_files) < 5:
-    errors.append("Expected at least 5 agents in .thclaws/agents/")
+if len(agent_files) < 6:
+    errors.append("Expected at least 6 agents in .thclaws/agents/ (incl. qa-reviewer)")
 
 for f in agent_files:
     text = f.read_text(encoding="utf-8")
@@ -120,6 +127,19 @@ try:
         errors.append("settings.json has no PreToolUse hook wired (approval gate not enforced)")
     if "approval_ledger" not in settings:
         warnings.append("settings.json missing 'approval_ledger' path")
+    ledger = settings.get("approval_ledger", "")
+    if ledger.startswith("09-Outputs/"):
+        errors.append(
+            "approval_ledger is inside 09-Outputs/ (agent-writable) — self-approve hole; "
+            "must live under .thclaws/approvals/"
+        )
+    matcher = ""
+    for entry in settings.get("hooks", {}).get("PreToolUse", []):
+        matcher += entry.get("matcher", "")
+    if "mcp__" not in matcher:
+        warnings.append("PreToolUse matcher does not cover mcp__.* tools")
+    if "verification" not in settings:
+        warnings.append("settings.json missing 'verification' block (return contract / qa-reviewer)")
 except Exception as e:
     errors.append(f"Invalid .thclaws/settings.json: {e}")
 

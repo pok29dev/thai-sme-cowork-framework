@@ -1,0 +1,12 @@
+{
+  "skill": "expense-report",
+  "receipt_count": 3,
+  "subtotal": 5690.19,
+  "vat_total": 398.31,
+  "grand_total": 6088.50,
+  "categories": {
+    "ค่าวัสดุสำนักงาน": 1979.50,
+    "ค่ารับรอง": 685.00,
+    "ค่าบริการ IT": 3424.00
+  }
+}

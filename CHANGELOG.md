@@ -2,6 +2,24 @@
 
 All notable changes to `thai-sme-owner-cowork-framework`.
 
+## 1.3.0 — 2026-07-07
+
+### Added — Verification loops (2 ชั้น + gate)
+- **Subagent Return Contract** (`.thclaws/hooks/subagent-return-contract.md`) — ทุก specialist ต้องคืน JSON block มาตรฐาน (artifacts, data_split, exceptions, risk_flag, files_read/written, self_check)
+- `validate_return.py` — Layer A: ตรวจ contract ด้วย script (artifact มีจริง, เขียนไฟล์เฉพาะ `09-Outputs/`); FAIL → re-dispatch 1 ครั้ง แล้ว ship เป็น marked exception
+- **`qa-reviewer` subagent** — Layer B: ตัวตรวจอิสระ (read-only + verification scripts) สำหรับงาน external-facing / Medium+ risk — ผู้ผลิตไม่ได้ review งานตัวเองเป็นรอบสุดท้ายอีกต่อไป; verdict `PASS/REVISE/BLOCK`, REVISE ≤ 1 รอบ
+- `verify_file_plan.py` — pre/post-check สำหรับ `/organize-files`: ก่อนทำ (source มีจริง, ไม่ overwrite) และหลังทำ (แถว approved ถูก execute ครบ, แถว unapproved ต้องไม่ถูกแตะ)
+- `pii_scan.py` — สแกน PII ไทย (เลขบัตร ปชช. 13 หลักพร้อม checksum, เบอร์โทร, อีเมล) ใน draft ก่อนออกนอกองค์กร
+- **Eval scaffold** (`.thclaws/evals/`) — golden fixtures + `run_evals.py` (deterministic) + เกณฑ์ agent-in-the-loop: skill การเงินต้องผ่าน 3 รอบติดก่อนถือว่า production-ready
+
+### Changed — Guardrails (อุดช่องโหว่ v1)
+- **ปิดช่อง self-approve**: ย้าย approval ledger จาก `09-Outputs/Logs/` (agent เขียนได้เสมอ) → `.thclaws/approvals/`; hook hard-block ทุก tool call ที่แตะโฟลเดอร์นี้หรือ gate scripts โดยไม่มีทาง approve ได้
+- **การอนุมัติออกนอก agent**: เพิ่ม `approve.py` — เจ้าของรันเองใน terminal (refuse ถ้ารันใน agent session); record มี TTL 15 นาที + ใช้ครั้งเดียว + revoke ได้
+- **Bash เปลี่ยนจาก blocklist → default-deny**: allowlist คำสั่ง read-only ต่อ segment, เขียนได้เฉพาะ `09-Outputs/`, inline interpreter (`python -c`, `bash -c`, `eval`) ต้องขอ approval (`opaque_execution` ใหม่)
+- **ครอบ MCP tools**: matcher เพิ่ม `mcp__.*` — send/write verbs ต้องมี approval (`mcp_write_action` ใหม่), verb ไม่รู้จัก = write
+- orchestrator: delegation loop เพิ่มขั้น Verify Layer A/B + ได้ `Bash` (จำกัด verification scripts); ops-file-manager ต้องออก `plan.json` machine-readable; finance-operator เพิ่ม cross-total check; agent ทุกตัวคืนงานตาม Return Contract
+- docs sync: `GOVERNANCE.md` 1.1.0, `AGENTS.md` 1.1.0, `approval-gate.md` v2 (พร้อม documented residual risks), `thai-quality-review.md` ระบุ qa-reviewer เป็นผู้ตรวจตัวจริง
+
 ## 1.2.0 — 2026-07-06
 
 ### Added
