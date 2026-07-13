@@ -21,6 +21,14 @@ Create quotation draft using standard pricing and terms.
 - Delivery/implementation terms
 - Validity period
 
+## Canonical Syntax & Discovery
+
+```text
+/quotation <customer-slug> <SKU> <quantity> <YYYY-MM-DD> [--print-colors N] [--discount-request PCT] [--source role=workspace/path]
+```
+
+Demo: `/quotation amara-corp VVC-S-BLK 200 2026-06-26 --print-colors 1`. Required roles: customer, product price, pricing policy, finance rules and template. VAT `TBD` blocks external use. See `.thclaws/source-discovery.md`.
+
 ## Form Questions
 
 1. ลูกค้าชื่ออะไร?
@@ -52,7 +60,7 @@ Medium/High. Sending requires an approval-ledger record (`.thclaws/hooks/approva
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

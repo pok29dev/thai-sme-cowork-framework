@@ -23,6 +23,7 @@ Draft bank reconciliation for SME owner/accountant review.
 - Matching tolerance rules if any
 
 ## Workflow
+0. For `/close-month`, require the shared `close-month` discovery manifest before reconciliation; never continue when a required role is missing.
 1. Normalize statement transactions.
 2. Normalize invoice/receipt records.
 3. Match by amount, date window, vendor/customer name, reference number.

@@ -25,6 +25,7 @@ Create executive monthly report for business owner decision-making.
 - Key issues
 
 ## Workflow
+0. Require the `monthly-report` discovery manifest; required-role failure blocks and optional-role failure produces a labeled partial section.
 1. Summarize KPI.
 2. Compare with previous period or target if available.
 3. Identify key changes.

@@ -3,7 +3,7 @@
 ## Finance Source Files
 
 ```text
-02-Finance/
+workspace/02-Finance/
 ├── Bank-Statements/
 │   └── 2026-05_bank-statement.csv
 ├── Invoices-Out/
@@ -19,7 +19,7 @@
 ## Customer Folder
 
 ```text
-01-Customers/Active/ABC/
+workspace/01-Customers/Active/ABC/
 ├── customer.md
 ├── emails-summary.md
 ├── quotations/
@@ -31,7 +31,7 @@
 ## Marketing Folder
 
 ```text
-04-Marketing/
+workspace/04-Marketing/
 ├── Competitors/
 │   ├── competitor-list.md
 │   └── observations/

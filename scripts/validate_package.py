@@ -20,9 +20,13 @@ required = [
     ".thclaws/hooks/scripts/validate_return.py",
     ".thclaws/hooks/scripts/verify_file_plan.py",
     ".thclaws/hooks/scripts/pii_scan.py",
+    ".thclaws/hooks/scripts/resolve_morning_brief_sources.py",
+    ".thclaws/hooks/scripts/resolve_command_sources.py",
+    ".thclaws/discovery-profiles.json",
     ".thclaws/hooks/subagent-return-contract.md",
     ".thclaws/agents/qa-reviewer.md",
     ".thclaws/evals/run_evals.py",
+    "scripts/validate_consistency.py",
 ]
 
 required_dirs = [
@@ -128,9 +132,9 @@ try:
     if "approval_ledger" not in settings:
         warnings.append("settings.json missing 'approval_ledger' path")
     ledger = settings.get("approval_ledger", "")
-    if ledger.startswith("09-Outputs/"):
+    if ledger.startswith("workspace/09-Outputs/"):
         errors.append(
-            "approval_ledger is inside 09-Outputs/ (agent-writable) — self-approve hole; "
+            "approval_ledger is inside workspace/09-Outputs/ (agent-writable) — self-approve hole; "
             "must live under .thclaws/approvals/"
         )
     matcher = ""

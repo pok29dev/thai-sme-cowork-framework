@@ -30,6 +30,7 @@ Create consistent quotation drafts for SME sales workflows.
 Ask no more than 5 missing items.
 
 ## Workflow
+0. Require the `quotation` discovery manifest and preserve source-role hashes; VAT/policy gaps block external use.
 1. Validate inputs.
 2. Load pricing policy.
 3. Calculate subtotal, discount, VAT if applicable, grand total.

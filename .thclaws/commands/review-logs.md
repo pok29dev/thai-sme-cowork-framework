@@ -10,7 +10,7 @@ risk: medium
 ## Purpose
 Turn the "recommended next step" notes buried in every workflow's Standard
 Log into an actual periodic review, instead of letting them accumulate
-unread in `09-Outputs/Logs/`.
+unread in `workspace/09-Outputs/Logs/`.
 
 ## Inputs
 
@@ -26,14 +26,14 @@ unread in `09-Outputs/Logs/`.
 
 ## Output Contract
 
-- `09-Outputs/Reports/improvement-review_<date>.md` containing patterns found, proposed diffs, and approval status.
+- `workspace/09-Outputs/Reports/improvement-review_<date>.md` containing patterns found, proposed diffs, and approval status.
 
 ## Risk
 Medium. Read-only analysis; proposed KMS edits require approval before being applied (see `.thclaws/hooks/approval-gate.md` — `action_type: file_overwrite` covers editing an existing KMS file).
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used (log files reviewed)
 - Outputs created

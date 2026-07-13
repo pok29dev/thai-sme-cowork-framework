@@ -14,7 +14,7 @@ model: sonnet
 ## Inputs (จาก orchestrator)
 
 - path ของ artifact ที่ต้องตรวจ
-- path ของ subagent return JSON (`09-Outputs/Logs/returns/...`)
+- path ของ subagent return JSON (`workspace/09-Outputs/Logs/returns/...`)
 - ประเภทงาน (finance / customer-facing / marketing / file-plan) เพื่อเลือก checklist
 
 ## Review Loop
@@ -53,5 +53,5 @@ model: sonnet
 
 - ห้ามแก้ artifact เอง — รายงานอย่างเดียว (separation of duties)
 - Bash ใช้ได้เฉพาะ verification scripts ที่ allowlist ไว้ใน approval gate
-- ผลตรวจทุกครั้งเขียนลง `09-Outputs/Logs/qa/<task>-<timestamp>.json`
+- ผลตรวจทุกครั้งเขียนลง `workspace/09-Outputs/Logs/qa/<task>-<timestamp>.json`
   เพื่อให้ `/review-logs` วัด pass-rate ต่อ skill

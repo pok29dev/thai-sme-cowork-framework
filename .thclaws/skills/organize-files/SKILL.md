@@ -23,6 +23,7 @@ Create safe content-aware file organization plan.
 - Rename rules
 
 ## Workflow
+0. Require the `organize-files` discovery manifest; the Demo profile is plan-only and never authorizes execution.
 1. Inventory files.
 2. Read metadata/content where possible.
 3. Classify file type; low-confidence items go to the exception list instead of a forced guess.

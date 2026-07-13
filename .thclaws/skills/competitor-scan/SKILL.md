@@ -23,6 +23,7 @@ Summarize competitor positioning, price, promotions, and implications.
 - Specific market question if any
 
 ## Workflow
+0. Require the `competitor-scan` discovery manifest; missing local evidence remains missing/unverified and must not trigger implicit web-fill.
 1. Extract competitor offers.
 2. Normalize price/package/service fields.
 3. Compare with our offer.

@@ -1,7 +1,9 @@
 # VAVAC Product Price List (B2B)
 
 > ใช้สำหรับการทำใบเสนอราคา B2B และ Corporate Gifting
-> อัปเดตล่าสุด: มิ.น. 2026
+> Source ID: `VVC-PRICE-B2B-2026-01`
+> Effective from: 2026-04-01
+> อัปเดต/ทบทวนล่าสุด: 2026-06-01 (ราคาเดิมยังมีผล)
 
 ## ราคาขายปลีก (Reference)
 

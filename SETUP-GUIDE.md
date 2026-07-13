@@ -36,7 +36,7 @@ STEP 4 ทดลอง workflow แรก แล้วค่อยเปิด�
 - supplier หลัก + เงื่อนไขซื้อ
 - ตัวอย่างอีเมล/ใบเสนอราคาเก่าที่คุณเขียนเอง 2–3 ฉบับ (ให้ AI เลียนโทนภาษา)
 
-### 1.3 ไฟล์ที่ควรรวบรวมไว้ (ถ้ามี — วางใน `08-Inbox/` แล้ว AI จะอ่านมา pre-fill ให้)
+### 1.3 ไฟล์ที่ควรรวบรวมไว้ (ถ้ามี — วางใน `workspace/08-Inbox/` แล้ว AI จะอ่านมา pre-fill ให้)
 
 - price list / catalog สินค้า
 - company profile หรือ brochure
@@ -52,7 +52,7 @@ STEP 4 ทดลอง workflow แรก แล้วค่อยเปิด�
 
 1. Copy โฟลเดอร์ framework นี้เป็น working directory ของ agent
 2. ตั้ง permission mode เป็น `ask` (ค่า default ของ package นี้)
-3. วางไฟล์จาก STEP 1.3 ลง `08-Inbox/` (ถ้ามี)
+3. วางไฟล์จาก STEP 1.3 ลง `workspace/08-Inbox/` (ถ้ามี)
 4. พิมพ์ `/setup-business`
 
 AI จะสัมภาษณ์ทีละหมวด (5 phase) แล้วสร้างไฟล์เหล่านี้ให้:
@@ -63,11 +63,11 @@ AI จะสัมภาษณ์ทีละหมวด (5 phase) แล้ว
 | 2 การเงิน | หมวดค่าใช้จ่าย VAT รอบบัญชี เกณฑ์ review | `.thclaws/kms/finance-rules.md` | `/expense-report`, `/close-month` |
 | 3 ราคา | เงื่อนไขมาตรฐาน กติกาส่วนลด | `.thclaws/kms/pricing-policy.md` | `/quotation` |
 | 4 โทนภาษา | สไตล์อีเมล/รายงาน คำที่ห้ามใช้ | `.thclaws/kms/tone-of-voice.md` | ทุก output ที่ถึงลูกค้า |
-| 5 ลูกค้าหลัก | top 3–5 ราย | `01-Customers/Active/<name>/customer.md` | `/client-brief`, `/morning-brief` |
+| 5 ลูกค้าหลัก | top 3–5 ราย | `workspace/01-Customers/Active/<name>/customer.md` | `/client-brief`, `/morning-brief` |
 
 กติกา: ตอบ "ไม่แน่ใจ" ได้ — ระบบจะใส่ `TBD` ไว้ให้กลับมาเติม **ห้ามให้ AI เดาข้อมูลธุรกิจแทนคุณ**
 
-จบแล้วจะได้ `09-Outputs/Reports/setup-readiness_<date>.md` บอกว่า workflow ไหนพร้อมใช้ อะไรยังขาด
+จบแล้วจะได้ `workspace/09-Outputs/Reports/setup-readiness_<date>.md` บอกว่า workflow ไหนพร้อมใช้ อะไรยังขาด
 
 ---
 
@@ -76,16 +76,16 @@ AI จะสัมภาษณ์ทีละหมวด (5 phase) แล้ว
 `/setup-business` จะเสนอสร้างโครงสร้างให้ (ต้อง approve ก่อน) หรือสร้างเองตาม `WORKSPACE-SETUP.md`:
 
 ```text
-01-Customers/  02-Finance/  03-Suppliers/  04-Marketing/  05-HR/
-06-Operations/  07-Reports/  08-Inbox/  09-Outputs/  99-Templates/
+workspace/01-Customers/  workspace/02-Finance/  workspace/03-Suppliers/  workspace/04-Marketing/  workspace/05-HR/
+workspace/06-Operations/  workspace/07-Reports/  workspace/08-Inbox/  workspace/09-Outputs/  workspace/99-Templates/
 ```
 
 จากนั้นเริ่มใส่ไฟล์จริงขั้นต่ำ:
 
-- `02-Finance/Receipts/` — ใบเสร็จเดือนล่าสุด (รูปถ่าย/scan ก็ได้)
-- `02-Finance/Bank-Statements/` — statement CSV เดือนล่าสุด
-- `01-Customers/Active/<ชื่อลูกค้า>/` — โฟลเดอร์ลูกค้า top 3–5
-- ไฟล์ใหม่ที่ยังไม่รู้จะเก็บไหน → โยนลง `08-Inbox/` แล้วใช้ `/organize-files`
+- `workspace/02-Finance/Receipts/` — ใบเสร็จเดือนล่าสุด (รูปถ่าย/scan ก็ได้)
+- `workspace/02-Finance/Bank-Statements/` — statement CSV เดือนล่าสุด
+- `workspace/01-Customers/Active/<ชื่อลูกค้า>/` — โฟลเดอร์ลูกค้า top 3–5
+- ไฟล์ใหม่ที่ยังไม่รู้จะเก็บไหน → โยนลง `workspace/08-Inbox/` แล้วใช้ `/organize-files`
 
 ตั้งชื่อไฟล์ตามมาตรฐาน: `YYYY-MM-DD_document-type_subject_v1.ext`
 (ดูตัวอย่าง workspace ที่ setup เสร็จแล้วได้ใน `examples/sample-workspace/` — เป็น demo data ของธุรกิจสมมติ ใช้อ้างอิง format เท่านั้น ห้ามใช้เป็น workspace จริง)
@@ -96,8 +96,8 @@ AI จะสัมภาษณ์ทีละหมวด (5 phase) แล้ว
 
 | ลำดับ | Command | เงื่อนไขก่อนใช้ | Risk |
 |---|---|---|---|
-| 1 | `/organize-files` | มีไฟล์ใน `08-Inbox/` | ต่ำ (เสนอแผนก่อน ย้ายจริงต้อง approve) |
-| 2 | `/morning-brief` | มี export อีเมล/ปฏิทินใน `08-Inbox/` | ต่ำ |
+| 1 | `/organize-files` | มีไฟล์ใน `workspace/08-Inbox/` | ต่ำ (เสนอแผนก่อน ย้ายจริงต้อง approve) |
+| 2 | `/morning-brief` | มี export อีเมล/ปฏิทินใน `workspace/08-Inbox/` | ต่ำ |
 | 3 | `/client-brief` | มีโฟลเดอร์ลูกค้าอย่างน้อย 1 ราย | กลาง |
 | 4 | `/quotation` | `pricing-policy.md` ครบ (ไม่มี TBD ใน field วิกฤต) | กลาง |
 | 5 | `/expense-report` | `finance-rules.md` ครบ + มีใบเสร็จ | กลาง |

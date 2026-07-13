@@ -1,6 +1,6 @@
 # Thai SME Owner Cowork Framework
 
-**Version:** 1.2.0  
+**Version:** 1.3.0
 **Package name:** `thai-sme-owner-cowork-framework`  
 **Purpose:** ชุด framework สำหรับสร้าง AI Agent / Skills / Workflows ให้เจ้าของกิจการ SME ใช้เป็น “ระบบผู้ช่วยทำงาน” ไม่ใช่แค่ chatbot
 
@@ -21,21 +21,25 @@
 ## Recommended Workspace
 
 ```text
-sme-owner-workspace/
+sme-owner-framework/
 ├── BUSINESS_CONTEXT.md
-├── 01-Customers/
-├── 02-Finance/
-├── 03-Suppliers/
-├── 04-Marketing/
-├── 05-HR/
-├── 06-Operations/
-├── 07-Reports/
-├── 08-Inbox/
-├── 09-Outputs/
-└── 99-Templates/
+├── .thclaws/kms/
+└── workspace/
+    ├── 01-Customers/
+    ├── 02-Finance/
+    ├── 03-Suppliers/
+    ├── 04-Marketing/
+    ├── 05-HR/
+    ├── 06-Operations/
+    ├── 07-Reports/
+    ├── 08-Inbox/
+    ├── 09-Outputs/
+    └── 99-Templates/
 ```
 
 ดูรายละเอียดใน `WORKSPACE-SETUP.md`
+
+โครงสร้างนี้คือ **executable repository layout** ส่วน `context/input/working/output` ในหนังสือบทที่ 9 เป็น conceptual lifecycle architecture ดูตาราง mapping ที่ `WORKSPACE-SETUP.md` ก่อนแปลงตัวอย่างจากหนังสือเป็น path จริง
 
 ## Main Commands
 
@@ -74,6 +78,8 @@ Real, invokable subagents live in `.thclaws/agents/` (each has `name`/`descripti
 
 ## Recurring Automation
 
+> **RUNTIME-DEPENDENT EXTENSION:** ตารางนี้เป็น cadence/policy recommendation; package ไม่ได้ติดตั้ง scheduler ให้โดยอัตโนมัติ
+
 Some commands are inherently periodic. Rather than relying on the owner to remember to ask, schedule them (e.g. via your runtime's task scheduler):
 
 | Command | Cadence |
@@ -83,7 +89,7 @@ Some commands are inherently periodic. Rather than relying on the owner to remem
 | `/close-month` → `/monthly-report` | Monthly, after books close |
 | `/review-logs` | Weekly (improvement feedback loop) |
 
-Each scheduled run still writes its Standard Log to `09-Outputs/Logs/` and still respects the approval gate — automation changes *when* a workflow runs, not the governance rules it runs under.
+Each scheduled run still writes its Standard Log to `workspace/09-Outputs/Logs/` and still respects the approval gate — automation changes *when* a workflow runs, not the governance rules it runs under.
 
 ## Folder Structure
 
@@ -124,8 +130,19 @@ now the only copies. Edit only under `.thclaws/`.
 2. ตั้ง permission mode เป็น `ask` ก่อนเสมอ
 3. รัน `/setup-business` — ระบบจะสัมภาษณ์แล้วสร้างไฟล์ KMS จริงใน `.thclaws/kms/` จาก template ใน `.thclaws/templates/` (คู่มือเต็ม: `SETUP-GUIDE.md`)
 4. ปรับ `BUSINESS_CONTEXT.md` ให้ตรงกับธุรกิจจริง (หรือให้ `/setup-business` sync ให้)
-5. เริ่มจาก command ที่ risk ต่ำ เช่น `/morning-brief`, `/client-brief`, `/organize-files`
+5. เริ่มจาก workflow ที่ reversible และเป็น draft เช่น `/morning-brief` (Medium — owner review) หรือ `/organize-files` แบบ plan-only; ห้ามใช้คำว่า “เริ่มง่าย” แทนการประเมิน risk
 6. งานที่แตะการเงิน ลูกค้า อีเมลออกนอกองค์กร หรือการแก้ไขไฟล์จำนวนมาก ต้องผ่าน approval
+
+## Demo Workspace
+
+ข้อมูลสมมติแม่แบบอยู่ใน `examples/sample-workspace/` และเป็น read-only fixture
+สำหรับสาธิตให้คัดลอกมาไว้ใต้ `workspace/` ด้วย `scripts/prepare_demo.py --apply`
+แล้วรันคำสั่งด้วยพาธปกติ เช่น `workspace/02-Finance/Receipts/` ดูขั้นตอนและ scenario ที่
+`DEMO-GUIDE.md` ห้ามรัน workflow เขียนผลลัพธ์ลงใน fixture โดยตรง
+
+Morning Brief Demo ใช้คำสั่งสั้น `/morning-brief 2026-06-26 08:30`; ระบบ resolve calendar/tasks/email snapshot จาก approved source root เองและแสดง discovery manifest
+
+Demo commands อื่นใช้หลักเดียวกันผ่าน `.thclaws/discovery-profiles.json`: canonical syntax ค้น source จาก workspace เป็น default และรองรับ `--source role=workspace/path` เพื่อ override เฉพาะแหล่งข้อมูลที่ผู้ใช้กำหนด
 
 ## Design Rules
 

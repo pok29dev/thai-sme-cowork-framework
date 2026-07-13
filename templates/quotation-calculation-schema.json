@@ -1,0 +1,17 @@
+{
+  "quotation_id": "",
+  "output_version": "",
+  "currency": "THB",
+  "price_source_id": "",
+  "price_effective_date": "",
+  "line_items": [],
+  "subtotal": null,
+  "discount_rate": null,
+  "discount_total": null,
+  "amount_before_vat": null,
+  "tax_rule_id": null,
+  "vat": null,
+  "grand_total": null,
+  "calculation_verdict": "PENDING",
+  "exceptions": []
+}

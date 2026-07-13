@@ -14,12 +14,12 @@ risk: low
 ## Inputs
 
 - คำตอบจาก owner (ไม่ต้องเตรียมอะไรล่วงหน้าก็เริ่มได้)
-- Optional: เอกสารเดิมใน `08-Inbox/` (price list, company profile, ผังบัญชี, ตัวอย่างใบเสนอราคา/อีเมล) เพื่อ pre-fill
+- Optional: เอกสารเดิมใน `workspace/08-Inbox/` (price list, company profile, ผังบัญชี, ตัวอย่างใบเสนอราคา/อีเมล) เพื่อ pre-fill
 
 ## Workflow
 
 1. ตรวจสถานะ `.thclaws/kms/` — ทำเฉพาะหมวดที่ยังขาด
-2. อ่านเอกสารใน `08-Inbox/` (ถ้ามี) เพื่อ draft คำตอบล่วงหน้า
+2. อ่านเอกสารใน `workspace/08-Inbox/` (ถ้ามี) เพื่อ draft คำตอบล่วงหน้า
 3. สัมภาษณ์ 5 phase: บริษัท → การเงิน → ราคา → โทนภาษา → ลูกค้าหลัก
 4. สร้างไฟล์ KMS ใน `.thclaws/kms/` (field ที่ไม่รู้ = `TBD` ห้ามแต่งเอง)
 5. เสนอสร้างโครงสร้าง workspace ตาม `WORKSPACE-SETUP.md` ถ้ายังไม่มี
@@ -31,14 +31,14 @@ risk: low
 ## Output Contract
 
 - `.thclaws/kms/business-context.md`, `finance-rules.md`, `pricing-policy.md`, `tone-of-voice.md` (+ customer files ตามจำเป็น)
-- `09-Outputs/Reports/setup-readiness_<date>.md` — workflow ไหนพร้อม/ไม่พร้อม + รายการ TBD
+- `workspace/09-Outputs/Reports/setup-readiness_<date>.md` — workflow ไหนพร้อม/ไม่พร้อม + รายการ TBD
 
 ## Risk
 Low. สร้างไฟล์ใหม่ใน `.thclaws/kms/` เท่านั้น; การเขียนทับไฟล์ KMS เดิมหรือสร้าง folder จำนวนมากต้องผ่าน approval gate
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used (interview phases completed, documents read)
 - Outputs created

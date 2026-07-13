@@ -1,0 +1,12 @@
+{
+  "profile_version": "1.0.0",
+  "cases": [
+    {"command": "client-brief", "args": ["siam-wellness", "2026-06-26"], "required_roles": ["customer_profile"], "status": "PASS"},
+    {"command": "expense-report", "args": ["2026-05"], "required_roles": ["receipts", "finance_rules"], "status": "PASS"},
+    {"command": "competitor-scan", "args": ["2026-05-20"], "required_roles": ["competitor_list", "our_price", "observations"], "status": "PASS"},
+    {"command": "monthly-report", "args": ["2026-05"], "required_roles": ["sales", "bank", "invoices_out"], "status": "PASS"},
+    {"command": "organize-files", "args": [], "flags": ["--plan-only"], "required_roles": ["inbox"], "status": "PASS"},
+    {"command": "quotation", "args": ["amara-corp", "VVC-S-BLK", "200", "2026-06-26"], "flags": ["--print-colors", "1"], "required_roles": ["customer", "product_price", "pricing_policy", "finance_rules", "template"], "status": "PASS"},
+    {"command": "close-month", "args": ["2026-05"], "required_roles": ["bank", "invoices_out", "invoices_in", "receipts", "finance_rules"], "status": "PASS"}
+  ]
+}

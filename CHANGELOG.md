@@ -2,6 +2,19 @@
 
 All notable changes to `thai-sme-owner-cowork-framework`.
 
+## Unreleased — 2026-07-13
+
+### Changed — Morning Brief source discovery
+- `/morning-brief` รองรับ positional syntax `/morning-brief YYYY-MM-DD HH:MM`
+- เพิ่ม deterministic read-only resolver สำหรับ VAVAC Demo: exact calendar/tasks/email snapshot, SHA-256 discovery manifest และ explicit rejection ของ full-day/post-cut-off sources
+- เพิ่ม discovery eval ครอบ happy path และ invalid date/time; missing exact snapshot คืน `BLOCKED_SOURCE_DISCOVERY`
+- อัปเดต command/skill/demo/walkthrough/book/expected contracts ให้ผู้ใช้ระบุเพียงวันที่กับ cut-off และให้ AI ค้น approved sources เอง
+
+### Added — Canonical discovery profiles for Demo commands
+- เพิ่ม `.thclaws/discovery-profiles.json` และ generic read-only resolver สำหรับ Client Brief, Expense Report, Competitor Scan, Monthly Report, Organize Files, Quotation และ Close Month
+- Canonical commands รับ business parameters เป็น default; typed `--source role=workspace/path` แทน default ของ role ที่ระบุ พร้อม path boundary และ SHA-256 discovery manifest
+- เพิ่ม deterministic eval ครบ 7 profiles รวม happy path, typed override และ invalid/unsafe override cases
+
 ## 1.3.0 — 2026-07-07
 
 ### Added — Verification loops (2 ชั้น + gate)

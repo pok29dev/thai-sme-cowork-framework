@@ -13,7 +13,7 @@ source_file,document_type,date,vendor,category,amount_before_vat,vat,total_amoun
 receipts/2026-05-01_receipt_fuel.md,receipt,2026-05-01,PTT Station,Logistics Fuel,1401.87,98.13,1500.00,cash,high,no,เติมน้ำมันรถส่งของ
 receipts/2026-05-03_receipt_office.md,receipt,2026-05-03,OfficeMate,Office Supply,4672.90,327.10,5000.00,credit_card,high,no,ซื้ออุปกรณ์ออฟฟิศ
 receipts/2026-05-08_receipt_lunch.md,receipt,2026-05-08,The Zen Cafe,Entertainment,3738.32,261.68,4000.00,credit_card,high,no,เลี้ยงลูกค้า B2B
-receipts/2026-05-15_receipt_shipping.md,receipt,2026-05-15,Kerry Express,Logistics,14018.69,981.31,15000.00,bank_transfer,high,review,ค่าจัดส่ง Flash Sale TikTok คืนเดียว 400 ออเดอร์ — เกิน threshold 15,000
+receipts/2026-05-15_receipt_shipping.md,receipt,2026-05-15,Kerry Express,Logistics,14018.69,981.31,15000.00,bank_transfer,high,review,ค่าจัดส่ง Flash Sale TikTok คืนเดียว 400 ออเดอร์ — ถึง threshold >= 15,000
 receipts/2026-05-20_receipt_supplies.md,receipt,2026-05-20,Office Depot,Office Supply,2803.74,196.26,3000.00,credit_card,high,no,ซื้อกระดาษ print ใบเสนอราคา
 receipts/2026-05-22_receipt_parking.md,receipt,2026-05-22,CP Parking,Misc,140.19,9.81,150.00,cash,medium,no,ค่าจอดรถธรรมดา
 receipts/2026-05-25_receipt_sample.md,receipt,2026-05-25,VAVAC Sample,Sample Cost,1401.87,98.13,1500.00,bank_transfer,high,no,ส่งขวดตัวอย่างให้ อมระ คอร์ปอเรชั่น 2 ใบ

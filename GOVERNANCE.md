@@ -1,7 +1,7 @@
 # Governance and Safety Rules
 
 ## Version
-1.1.0
+1.3.0
 
 ## Purpose
 
@@ -85,12 +85,12 @@ The rules below are enforced by a real `PreToolUse` hook
 not just an instruction the agent has to remember:
 
 - **Default-deny Bash**: ทุก segment ของคำสั่งต้องเป็นคำสั่ง read-only ใน allowlist,
-  เขียนเฉพาะใน `09-Outputs/`, หรือมี approval ที่ match — inline interpreter
+  เขียนเฉพาะใน `workspace/09-Outputs/`, หรือมี approval ที่ match — inline interpreter
   (`python -c`, `bash -c`, `eval`) ต้องขอ approval (`opaque_execution`)
 - **ครอบ MCP tools** (`mcp__*`): tool ที่เป็น send/write ต้องมี approval
   (`send_external_email` / `mcp_write_action`); verb ที่ไม่รู้จัก = write
 - **Ledger เป็นของเจ้าของเท่านั้น**: อยู่ที่ `.thclaws/approvals/approvals.json`
-  (นอก `09-Outputs/` ที่ agent เขียนได้เสมอ) — hook **hard-block** ทุก tool call
+  (นอก `workspace/09-Outputs/` ที่ agent เขียนได้เสมอ) — hook **hard-block** ทุก tool call
   ที่แตะ `.thclaws/approvals/` หรือ gate scripts โดยไม่มีทางขอ approval ได้
   (ปิดช่อง self-approve ของ v1)
 - **การอนุมัติทำนอก agent**: เจ้าของรัน
@@ -107,13 +107,13 @@ documented residual risks.
 
 | Layer | ผู้ตรวจ | ตรวจอะไร |
 |---|---|---|
-| A | `validate_return.py` (script) | Return Contract JSON ครบ, artifact มีจริง, เขียนไฟล์เฉพาะ `09-Outputs/` |
+| A | `validate_return.py` (script) | Return Contract JSON ครบ, artifact มีจริง, เขียนไฟล์เฉพาะ `workspace/09-Outputs/` |
 | B | `qa-reviewer` (subagent อิสระ — ห้ามเป็นตัวเดียวกับผู้ผลิต) | Thai quality, claim-to-source, PII scan, sample-check ตัวเลขกับ source |
 | Gate | `approval_gate.py` (hook) | action เสี่ยงต้องมี approval จากเจ้าของ |
 
 Loop bounds: contract retry ≤ 1, qa REVISE ≤ 1, exception re-dispatch ≤ 1 —
 เกิน cap ให้ ship พร้อม marked exception ไม่วนต่อ ผล verify ทุกรอบลง
-`09-Outputs/Logs/` เพื่อให้ `/review-logs` วัด pass-rate ต่อ skill
+`workspace/09-Outputs/Logs/` เพื่อให้ `/review-logs` วัด pass-rate ต่อ skill
 
 งานไฟล์ bulk ต้องมี `plan.json` + `verify_file_plan.py --pre` ก่อนทำ และ
 `--post` หลังทำ; ผล FAIL = hard exception ห้ามทำ chain ต่อ

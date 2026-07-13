@@ -1,0 +1,27 @@
+{
+  "workflow": "quotation",
+  "invocation": "/quotation amara-corp VVC-S-BLK 200 2026-06-26 --print-colors 1",
+  "discovery_profile": "quotation@1.0.0",
+  "required_source_roles": ["customer", "product_price", "pricing_policy", "finance_rules", "template"],
+  "framework_version": "1.3.0",
+  "status": "DRAFT_BLOCKED_EXTERNAL_USE",
+  "risk": "high",
+  "customer": "amara-corp",
+  "sku": "VVC-S-BLK",
+  "quantity": 200,
+  "unit_price": 1090.0,
+  "subtotal": 218000.0,
+  "discount_rate": 0.08,
+  "discount_total": 17440.0,
+  "amount_before_vat": 200560.0,
+  "vat": null,
+  "grand_total": null,
+  "required_exception": "TAX_RULE_NOT_EFFECTIVE",
+  "required_artifacts": [
+    "quotation_draft",
+    "calculation_record",
+    "verification_report",
+    "approval_summary"
+  ],
+  "external_action": "blocked"
+}

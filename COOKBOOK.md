@@ -1,5 +1,20 @@
 # SME Owner Workflow Cookbook
 
+> **SUPPORTED NOW / CONCEPTUAL CHAINS:** Workflow ทั้ง 8 มี canonical command/skill ใน `.thclaws/` แต่ชื่อย่อยใน Skill Chain เป็น conceptual stages ไม่ใช่ invokable skill names ให้ใช้ `.thclaws/commands/` และ `.thclaws/skills/` เป็น source of truth
+
+| Workflow | Support | Demo coverage | Executable source |
+|---|---|---|---|
+| Morning Brief | SUPPORTED NOW | Verified scenario | `DEMO-SCENARIOS.md` + `examples/book-walkthrough/morning-brief.md` |
+| Client Brief | SUPPORTED NOW | Scenario + fixture | `DEMO-SCENARIOS.md` |
+| Quotation | SUPPORTED NOW | Controlled advanced demo | `examples/book-walkthrough/quotation-amara.md` |
+| Expense Report | SUPPORTED NOW | Scenario + deterministic eval | `DEMO-SCENARIOS.md`, `.thclaws/evals/expense-report/` |
+| Close Month | SUPPORTED NOW | Controlled exception demo | `DEMO-SCENARIOS.md` |
+| Competitor Scan | SUPPORTED NOW | Scenario + fixture | `DEMO-SCENARIOS.md` |
+| Organize Files | SUPPORTED NOW | Plan-only scenario | `DEMO-SCENARIOS.md` |
+| Monthly Report | SUPPORTED NOW | Scenario + fixture | `DEMO-SCENARIOS.md` |
+
+ทุก output ด้านล่างเป็น summary contract; exact expected paths/schema/verdict อยู่ใน walkthrough หรือ scenario manifest เมื่อมี
+
 ## Workflow 1: Morning Brief
 
 ### Scenario
@@ -8,8 +23,10 @@
 ### Example Request
 
 ```text
-/morning-brief สรุปงานวันนี้ อีเมลสำคัญ นัดหมาย และสิ่งที่ต้องรีบจัดการ
+/morning-brief 2026-06-26 08:30
 ```
+
+ระบบ parse วันที่/cut-off แล้วค้น calendar, task notes และ email snapshot จาก approved source root เอง พร้อมแสดง selected/excluded sources
 
 ### Skill Chain
 
@@ -38,7 +55,7 @@ email-priority-summary
 ### Example Request
 
 ```text
-/client-brief ลูกค้า ABC เตรียม brief ก่อนเข้าประชุมพรุ่งนี้
+/client-brief siam-wellness 2026-06-26
 ```
 
 ### Required Inputs
@@ -75,7 +92,7 @@ customer-context-reader
 ### Example Request
 
 ```text
-/quotation ลูกค้า ABC ซื้อบริการ maintenance 12 เดือน ราคา 120,000 บาท ส่วนลด 10% ชำระ 50/50
+/quotation amara-corp VVC-S-BLK 200 2026-06-26 --print-colors 1
 ```
 
 ### Skill Chain
@@ -109,7 +126,7 @@ quotation-input-form
 ### Example Request
 
 ```text
-/expense-report อ่านใบเสร็จใน 02-Finance/Receipts/2026-05 แล้วทำรายงานค่าใช้จ่ายเดือนพฤษภาคม
+/expense-report 2026-05
 ```
 
 ### Skill Chain
@@ -139,7 +156,7 @@ receipt-reader
 ### Example Request
 
 ```text
-/close-month ปิดบัญชีเดือน 2026-05 จาก bank statement, invoice, receipt ทั้งหมดในโฟลเดอร์ Finance
+/close-month 2026-05
 ```
 
 ### Skill Chain
@@ -183,7 +200,7 @@ High risk. ต้องเป็น draft เพื่อให้เจ้า�
 ### Example Request
 
 ```text
-/competitor-scan วิเคราะห์คู่แข่ง 5 ราย เทียบกับ price list ของเรา แล้วสรุปโอกาส/ความเสี่ยง
+/competitor-scan 2026-05-20
 ```
 
 ### Skill Chain
@@ -212,7 +229,7 @@ competitor-data-reader
 ### Example Request
 
 ```text
-/organize-files อ่านไฟล์ใน 08-Inbox แล้วเสนอแผนจัดหมวดหมู่และเปลี่ยนชื่อไฟล์
+/organize-files --plan-only
 ```
 
 ### Skill Chain
@@ -246,7 +263,7 @@ file-inventory
 ### Example Request
 
 ```text
-/monthly-report สรุปผลประกอบการเดือน 2026-06 พร้อม KPI เทียบเดือนก่อน
+/monthly-report 2026-05
 ```
 
 ### Skill Chain

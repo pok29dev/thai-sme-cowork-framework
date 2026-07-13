@@ -1,7 +1,7 @@
 # 2026-06-26 Email Export — VAVAC Inbox
 
-> จำลอง export จากอีเมลของคุณกิตติ (Head of Sales) วันที่ 26 มิถุนายน 2026
-> ใช้เป็น input สำหรับ /morning-brief
+> จำลอง full-day export จากอีเมลของคุณกิตติ (Head of Sales) วันที่ 26 มิถุนายน 2026 เวลา cut-off 18:00 น.
+> ไม่ใช้เป็น input ของ Morning Brief เวลา 08:30; ใช้ `2026-06-26_emails-cutoff-0830.md` แทน
 
 ## อีเมลสำคัญ (เรียงตามเวลา)
 
@@ -23,10 +23,10 @@
 - สรุป: อินฟลูเอนเซอร์ Kik BeautyLife ขอเพิ่มค่าคอมจาก 10% → 15% ไม่งั้นจะลบคลิปรีวิว 3 คลิปที่ทำไว้
 - Action required: ส่งต่อให้คุณแพรวาทำ ROI analysis ก่อนตอบ
 
-### 4. 13:05 — Shopee KAM แจ้ง deadline แคมเปญ 6.6
+### 4. 13:05 — Shopee KAM แจ้ง deadline แคมเปญ 7.7
 - From: kam.th@service.shopee.com
-- Subject: Deadline ส่งแผนราคาแคมเปญ 6.6 (Shopee)
-- สรุป: ส่งแผนราคาและดีล 6.6 ให้ KAM ภายในวันที่ 28 มิ.ย. ไม่งั้นไม่ได้ banner หน้าแรก
+- Subject: Deadline ส่งแผนราคาแคมเปญ 7.7 (Shopee)
+- สรุป: ส่งแผนราคาและดีล 7.7 ให้ KAM ภายในวันที่ 28 มิ.ย. ไม่งั้นไม่ได้ banner หน้าแรก
 - Action required: มนัสเตรียมแผนส่งก่อน deadline 2 วัน
 
 ### 5. 14:20 — ทีม IT รายงานปัญหาระบบจ่ายเงินเว็บ

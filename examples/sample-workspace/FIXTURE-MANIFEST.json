@@ -1,0 +1,45 @@
+{
+  "fixture": "VAVAC executable demo",
+  "framework_version": "1.3.0",
+  "rule": "Any anomaly not listed here is a data bug.",
+  "price_policy": {
+    "source_id": "VVC-PRICE-B2B-2026-01",
+    "effective_from": "2026-04-01",
+    "reviewed_at": "2026-06-01"
+  },
+  "intentional_anomalies": [
+    {
+      "case_id": "true-digital-calculation-and-version-mismatch",
+      "files": [
+        "01-Customers/Active/true-digital/quotations/2026-04-20_quotation_vvc-q-2026-04-002_v1.md",
+        "01-Customers/Active/true-digital/invoices/2026-04-30_invoice_vvc-2026-04-001_v1.md",
+        "02-Finance/Invoices-Out/2026-05_invoices-out.csv"
+      ],
+      "expected_codes": ["CALCULATION_MISMATCH", "APPROVAL_VERSION_MISMATCH"],
+      "expected_verdict": "BLOCK",
+      "owner": "finance-operator"
+    },
+    {
+      "case_id": "siam-wellness-vat-version-and-payment-date-mismatch",
+      "files": [
+        "01-Customers/Active/siam-wellness/quotations/2026-05-15_quotation_vvc-q-2026-05-005_v1.md",
+        "01-Customers/Active/siam-wellness/invoices/2026-05-20_invoice_vvc-2026-05-002_v1.md",
+        "02-Finance/Invoices-Out/2026-05_invoices-out.csv",
+        "02-Finance/Bank-Statements/2026-05_bank-statement.csv"
+      ],
+      "expected_codes": ["SOURCE_PRICE_MISMATCH", "CALCULATION_MISMATCH", "APPROVAL_VERSION_MISMATCH", "SOURCE_DATE_CONFLICT"],
+      "expected_verdict": "BLOCK",
+      "owner": "finance-operator"
+    },
+    {
+      "case_id": "vat-status-unconfirmed",
+      "files": [
+        "06-Operations/product-price-list.md"
+      ],
+      "kms_source": ".thclaws/kms/pricing-policy.md",
+      "expected_codes": ["TAX_RULE_NOT_EFFECTIVE"],
+      "expected_verdict": "BLOCK_EXTERNAL_USE",
+      "owner": "business-owner-or-accountant"
+    }
+  ]
+}

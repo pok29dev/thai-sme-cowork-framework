@@ -1,17 +1,18 @@
-# SME Business Context
+# DEMO DATA — VAVAC SME Business Context
 
-ใช้ไฟล์นี้เป็น context กลางของธุรกิจ เมื่อนำ framework ไปใช้จริง ให้แก้ข้อมูลตัวอย่างทั้งหมดให้ตรงกับบริษัท
+> Workspace ที่ root เป็นข้อมูลสมมติสำหรับสาธิต Framework 1.3.0 เท่านั้น
+> Master fixture อยู่ที่ `examples/sample-workspace/` และต้องไม่ถูกแก้ไขจากการรัน Demo
 
 ## Business Profile
 
-- Company name: `<ชื่อบริษัท>`
-- Business type: `<ประเภทธุรกิจ เช่น ร้านค้าปลีก, ตัวแทนจำหน่าย, ร้านอาหาร, software house, training center>`
-- Main products/services: `<สินค้า/บริการหลัก>`
-- Main customers: `<กลุ่มลูกค้าหลัก>`
-- Main channels: `<หน้าร้าน, LINE OA, Facebook, TikTok, Shopee, Lazada, website, sales team>`
-- Branches/locations: `<สาขา/พื้นที่ให้บริการ>`
-- Monthly revenue range: `<เช่น 500,000-2,000,000 บาท>`
-- Key suppliers: `<supplier หลัก>`
+- Company name: บริษัท ไวแวค อินโนเวชัน จำกัด (VAVAC)
+- Business type: สินค้าอุปโภคบริโภค — ขวดน้ำเก็บอุณหภูมิพรีเมียม
+- Main products/services: ขวดน้ำ 500ml, 750ml, 1,000ml และบริการสกรีนเลเซอร์สำหรับ Corporate Gifting
+- Main customers: ผู้บริโภคสายสุขภาพ/ออฟฟิศ/ฟิตเนส และฝ่ายจัดซื้อองค์กร
+- Main channels: Shopee, Lazada, TikTok Shop, เว็บไซต์ และทีมขาย B2B
+- Branches/locations: คลังกลาง 1 แห่ง; ที่อยู่และพื้นที่ให้บริการละเอียดเป็น `TBD`
+- Monthly revenue range: 1,500,000–2,500,000 บาท (ข้อมูล Demo)
+- Key suppliers: เอเชีย สตีล ซัพพลาย, พรีเมียม แพ็คกิ้ง และลาเซอร์ มาร์ค โซลูชัน
 
 ## Default Preferences
 
@@ -51,3 +52,9 @@
 - รายงานยอดขายทุกสัปดาห์
 - ปิดบัญชีรายเดือน
 - รายงานผู้บริหารรายเดือน
+
+## Demo Periods
+
+- ชุดข้อมูลการเงินและรายงานหลัก: พฤษภาคม 2026
+- Morning Brief: 26 มิถุนายน 2026
+- ผลลัพธ์ทั้งหมดต้องเป็น draft และเขียนใต้ `workspace/09-Outputs/`

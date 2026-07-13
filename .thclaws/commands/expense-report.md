@@ -16,6 +16,14 @@ Extract and summarize expenses from receipts and invoices.
 - Reporting period
 - Expense category rules
 
+## Canonical Syntax & Discovery
+
+```text
+/expense-report <YYYY-MM> [--source receipts=workspace/path]
+```
+
+Demo: `/expense-report 2026-05`. Defaults resolve receipt files, finance rules and optional receipt index. Missing receipts/rules blocks; invalid individual receipt becomes an exception row. See `.thclaws/source-discovery.md`.
+
 ## Workflow
 
 1. Inventory files.
@@ -37,7 +45,7 @@ Medium/High. Finance report is draft for review.
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

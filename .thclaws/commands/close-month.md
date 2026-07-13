@@ -19,6 +19,14 @@ Run month-end close workflow for SME owner review.
 - Supplier invoices
 - Expense category rules
 
+## Canonical Syntax & Discovery
+
+```text
+/close-month <YYYY-MM> [--source role=workspace/path]
+```
+
+Demo: `/close-month 2026-05`. Bank, invoices-in/out, receipts and finance rules are required before reconciliation; downstream sales/supplier/inventory sources are optional. See `.thclaws/source-discovery.md`.
+
 ## Chain, with an explicit checkpoint (not a blind 8-step run)
 
 This chain used to be a flat list with no stopping condition — if step 2
@@ -69,7 +77,7 @@ accounting record — see `GOVERNANCE.md` Finance Rules.
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

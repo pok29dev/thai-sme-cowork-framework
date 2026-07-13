@@ -6,7 +6,7 @@ Run this in YOUR OWN terminal (not inside the agent session) to grant a
 scoped, time-limited approval that the approval-gate hook will honor:
 
     python3 .thclaws/hooks/scripts/approve.py file_move \
-        --path-prefix 08-Inbox/ --ttl 15 --note "organize-files run"
+        --path-prefix workspace/08-Inbox/ --ttl 15 --note "organize-files run"
 
     python3 .thclaws/hooks/scripts/approve.py --list
     python3 .thclaws/hooks/scripts/approve.py --revoke apr-20260707-0001

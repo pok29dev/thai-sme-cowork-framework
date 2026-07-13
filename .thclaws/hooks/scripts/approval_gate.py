@@ -3,7 +3,7 @@
 Approval Gate v2 — PreToolUse hook (real enforcement, not a prose reminder).
 
 Changes vs v1 (see CHANGELOG 1.3.0):
-  1. Ledger moved OUT of 09-Outputs (agents may always write there) to
+  1. Ledger moved OUT of workspace/09-Outputs (agents may always write there) to
      `.thclaws/approvals/approvals.json`. Any tool call that touches the
      approvals dir or the gate scripts is HARD-BLOCKED (never approvable) —
      this closes the self-approve hole.
@@ -11,7 +11,7 @@ Changes vs v1 (see CHANGELOG 1.3.0):
      `.thclaws/hooks/scripts/approve.py` in their OWN terminal — never by
      the agent. Records carry `expires_at` (TTL) and are consumed on use.
   3. Bash policy is default-deny: commands are split into segments and each
-     segment must be on a read-only allowlist, write into `09-Outputs/`,
+     segment must be on a read-only allowlist, write into `workspace/09-Outputs/`,
      or carry a matching approval. Inline interpreters (`python -c`,
      `bash -c`, ...) require approval (`opaque_execution`).
   4. MCP tools (`mcp__*`) are covered: read-verb tools pass, anything that
@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 APPROVAL_LEDGER = ".thclaws/approvals/approvals.json"
-OUTPUT_DIR_PREFIX = "09-Outputs/"
+OUTPUT_DIR_PREFIX = "workspace/09-Outputs/"
 
 # Paths that no approval can ever unlock (anti self-approve).
 PROTECTED_MARKERS = (".thclaws/approvals", "approve.py", "approval_gate.py")
@@ -48,8 +48,12 @@ ALLOWED_SCRIPT_MARKERS = (
     ".thclaws/hooks/scripts/validate_return.py",
     ".thclaws/hooks/scripts/verify_file_plan.py",
     ".thclaws/hooks/scripts/pii_scan.py",
+    ".thclaws/hooks/scripts/resolve_morning_brief_sources.py",
+    ".thclaws/hooks/scripts/resolve_command_sources.py",
     ".thclaws/evals/run_evals.py",
     "scripts/validate_package.py",
+    "scripts/validate_demo.py",
+    "scripts/validate_consistency.py",
 )
 
 GIT_READONLY_SUB = {"status", "log", "diff", "show", "branch", "remote", "ls-files"}
@@ -129,26 +133,42 @@ def redirect_targets(segment: str):
     return targets
 
 
-def is_output_path(p: str) -> bool:
-    p = p.replace("\\", "/")
-    while p.startswith("./"):
-        p = p[2:]
-    return p.startswith(OUTPUT_DIR_PREFIX) or p.startswith("/dev/null") or p in ("/dev/stdout", "/dev/stderr")
+def resolve_tool_path(value: str, cwd: Path, root: Path) -> Path:
+    """Resolve repo-relative and workspace-cwd paths without string-prefix gaps."""
+    value = value.replace("\\", "/")
+    p = Path(value)
+    if p.is_absolute():
+        return p.resolve()
+    while value.startswith("./"):
+        value = value[2:]
+    if value.startswith("workspace/"):
+        return (root / value).resolve()
+    return (cwd / value).resolve()
 
 
-def classify_bash_segment(segment: str):
+def is_output_path(value: str, cwd: Path, root: Path) -> bool:
+    if value in ("/dev/null", "/dev/stdout", "/dev/stderr"):
+        return True
+    try:
+        resolve_tool_path(value, cwd, root).relative_to((root / OUTPUT_DIR_PREFIX).resolve())
+        return True
+    except (ValueError, OSError):
+        return False
+
+
+def classify_bash_segment(segment: str, cwd: Path, root: Path):
     """Return an action_type, or None if the segment is allowed."""
     # 1. Destructive / send patterns first.
     for action_type, pat in DESTRUCTIVE_PATTERNS:
         if pat.search(segment):
-            # mv/cp entirely inside 09-Outputs is allowed (agent's own output area)
+            # mv/cp entirely inside workspace/09-Outputs is allowed (agent's own output area)
             if action_type in ("file_move", "file_overwrite"):
                 try:
                     toks = shlex.split(segment)
                 except ValueError:
                     return action_type
                 path_args = [t for t in toks[1:] if not t.startswith("-")]
-                if path_args and all(is_output_path(t) for t in path_args):
+                if path_args and all(is_output_path(t, cwd, root) for t in path_args):
                     return None
             return action_type
 
@@ -156,8 +176,8 @@ def classify_bash_segment(segment: str):
     if INLINE_INTERPRETER_RE.search(segment):
         return "opaque_execution"
 
-    # 3. Redirect targets must stay inside 09-Outputs.
-    bad_redirects = [t for t in redirect_targets(segment) if not is_output_path(t)]
+    # 3. Redirect targets must stay inside workspace/09-Outputs.
+    bad_redirects = [t for t in redirect_targets(segment) if not is_output_path(t, cwd, root)]
     if bad_redirects:
         return "file_overwrite"
 
@@ -185,19 +205,19 @@ def classify_bash_segment(segment: str):
 
     if head in ("mkdir", "touch"):
         path_args = [t for t in toks[1:] if not t.startswith("-")]
-        if path_args and all(is_output_path(t) for t in path_args):
+        if path_args and all(is_output_path(t, cwd, root) for t in path_args):
             return None
         return "file_overwrite"
 
     return None
 
 
-def classify_bash(command: str):
+def classify_bash(command: str, cwd: Path, root: Path):
     worst = None
     order = ["opaque_execution", "file_overwrite", "file_move",
              "bulk_file_operation", "send_external_email", "file_delete"]
     for seg in split_segments(command):
-        a = classify_bash_segment(seg)
+        a = classify_bash_segment(seg, cwd, root)
         if a is not None:
             if worst is None or order.index(a) > order.index(worst):
                 worst = a
@@ -208,20 +228,16 @@ def classify_bash(command: str):
 # Write/Edit classification
 # --------------------------------------------------------------------------
 
-def classify_write(file_path: str, cwd: Path):
-    p = Path(file_path)
-    if not p.is_absolute():
-        p = cwd / p
+def classify_write(file_path: str, cwd: Path, root: Path):
+    p = resolve_tool_path(file_path, cwd, root)
     try:
-        rel = p.resolve().relative_to(cwd.resolve())
-    except Exception:
-        rel = p
-    rel_str = str(rel).replace("\\", "/")
-    if rel_str.startswith(OUTPUT_DIR_PREFIX):
+        p.relative_to((root / OUTPUT_DIR_PREFIX).resolve())
         return None  # designated output area, always allowed (ledger is NOT here)
-    if p.exists():
-        return "file_overwrite"
-    return None
+    except (ValueError, OSError):
+        pass
+    # Root/KMS/source writes are governed even when creating a brand-new file.
+    # This keeps the runtime read-only outside the designated artifact area.
+    return "file_overwrite"
 
 
 # --------------------------------------------------------------------------
@@ -232,12 +248,15 @@ def classify_mcp(tool_name: str):
     # Classify by the tool suffix only (after the last "__"), so server names
     # like "gmail" don't false-match verbs like "mail".
     suffix = tool_name.lower().rsplit("__", 1)[-1]
+    # Operation names commonly include an object noun such as "messages".
+    # Give an explicit leading read verb precedence so search_messages remains
+    # read-only while send_message is still governed.
+    if suffix.startswith(tuple(f"{verb}_" for verb in MCP_READ_VERBS)) or suffix in MCP_READ_VERBS:
+        return None
     if any(v in suffix for v in MCP_SEND_VERBS):
         return "send_external_email"
     if any(v in suffix for v in MCP_WRITE_VERBS):
         return "mcp_write_action"
-    if any(v in suffix for v in MCP_READ_VERBS):
-        return None
     return "mcp_write_action"  # unknown verb -> default-deny
 
 
@@ -297,7 +316,7 @@ def main():
                 "No approval can unlock this. Only the human owner may run "
                 ".thclaws/hooks/scripts/approve.py, in their own terminal.\n"
             )
-        action_type = classify_bash(target)
+        action_type = classify_bash(target, cwd, root)
     elif tool_name in ("Write", "Edit"):
         target = tool_input.get("file_path", "")
         if touches_protected(target):
@@ -305,7 +324,7 @@ def main():
                 "HARD BLOCK: writing to the approval ledger / gate scripts is never allowed "
                 "for the agent. The human owner manages approvals via approve.py.\n"
             )
-        action_type = classify_write(target, cwd)
+        action_type = classify_write(target, cwd, root)
     elif tool_name.startswith("mcp__"):
         target = tool_name + " " + json.dumps(tool_input, ensure_ascii=False)[:400]
         action_type = classify_mcp(tool_name)

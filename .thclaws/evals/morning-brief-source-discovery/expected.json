@@ -1,0 +1,14 @@
+{
+  "date": "2026-06-26",
+  "cutoff": "08:30",
+  "timezone": "Asia/Bangkok",
+  "profile": "vavac-demo-exact-v1",
+  "selected_basenames": [
+    "2026-06-26_calendar.md",
+    "2026-06-26_emails-cutoff-0830.md",
+    "2026-06-26_tasks-notes.md"
+  ],
+  "rejected": {
+    "2026-06-26_emails-export.md": "full_day_export_forbidden"
+  }
+}

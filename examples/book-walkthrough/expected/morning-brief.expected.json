@@ -1,0 +1,37 @@
+{
+  "workflow": "morning-brief",
+  "framework_version": "1.3.0",
+  "status": "DRAFT — OWNER REVIEW REQUIRED",
+  "risk": "medium",
+  "date": "2026-06-26",
+  "cutoff": "08:30 Asia/Bangkok",
+  "invocation": "/morning-brief 2026-06-26 08:30",
+  "command_args": ["2026-06-26", "08:30"],
+  "timezone": "Asia/Bangkok",
+  "discovery_profile": "vavac-demo-exact-v1",
+  "discovery_verdict": "PASS",
+  "required_sources": {
+    "calendar": "workspace/08-Inbox/2026-06-26_calendar.md",
+    "email_snapshot": "workspace/08-Inbox/2026-06-26_emails-cutoff-0830.md",
+    "tasks": "workspace/08-Inbox/2026-06-26_tasks-notes.md"
+  },
+  "required_sections": [
+    "Source Health",
+    "Executive Focus",
+    "Must Do",
+    "Waiting",
+    "Approvals Needed",
+    "Risks and Data Quality",
+    "Top 3 Actions",
+    "Human Review"
+  ],
+  "required_flags": [
+    "siam-wellness-bank-confirmation-required",
+    "amara-vat-status-tbd"
+  ],
+  "forbidden_sources": [
+    "workspace/08-Inbox/2026-06-26_emails-export.md"
+  ],
+  "external_action": "none",
+  "output_version_policy": "create v1; increment if occupied; never overwrite"
+}

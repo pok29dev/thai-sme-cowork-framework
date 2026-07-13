@@ -1,0 +1,81 @@
+{
+  "profile_version": "1.0.0",
+  "override_syntax": "--source role=workspace/path",
+  "override_behavior": "replace the default selection for that role",
+  "profiles": {
+    "client-brief": {
+      "syntax": "/client-brief <customer-slug> <as-of:YYYY-MM-DD>",
+      "args": [{"name": "customer", "type": "slug"}, {"name": "as_of", "type": "date"}],
+      "roles": {
+        "customer_profile": {"kind": "first_unique", "paths": ["workspace/01-Customers/Active/{customer}/customer.md", "workspace/01-Customers/Prospects/{customer}/prospect.md"], "required": true},
+        "customer_history": {"kind": "first_tree", "paths": ["workspace/01-Customers/Active/{customer}", "workspace/01-Customers/Prospects/{customer}"], "required": false}
+      }
+    },
+    "expense-report": {
+      "syntax": "/expense-report <YYYY-MM>",
+      "args": [{"name": "period", "type": "period"}],
+      "roles": {
+        "receipts": {"kind": "glob", "pattern": "workspace/02-Finance/Receipts/{period}-??_receipt_*.md", "required": true},
+        "finance_rules": {"kind": "exact", "path": ".thclaws/kms/finance-rules.md", "required": true},
+        "receipt_index": {"kind": "exact", "path": "workspace/02-Finance/Receipts/{period}_receipts-index.md", "required": false}
+      }
+    },
+    "competitor-scan": {
+      "syntax": "/competitor-scan <YYYY-MM-DD>",
+      "args": [{"name": "date", "type": "date"}],
+      "roles": {
+        "competitor_list": {"kind": "exact", "path": "workspace/04-Marketing/Competitors/competitor-list.md", "required": true},
+        "our_price": {"kind": "exact", "path": "workspace/04-Marketing/Competitors/own-price-list.md", "required": true},
+        "observations": {"kind": "exact", "path": "workspace/04-Marketing/Competitors/observations/{date}_observation.md", "required": true},
+        "marketing_context": {"kind": "exact", "path": "workspace/04-Marketing/CONTEXT.md", "required": false}
+      }
+    },
+    "monthly-report": {
+      "syntax": "/monthly-report <YYYY-MM>",
+      "args": [{"name": "period", "type": "period"}],
+      "roles": {
+        "sales": {"kind": "exact", "path": "workspace/07-Reports/Monthly/{period}_sales-summary.md", "required": true},
+        "bank": {"kind": "exact", "path": "workspace/02-Finance/Bank-Statements/{period}_bank-statement.csv", "required": true},
+        "invoices_out": {"kind": "exact", "path": "workspace/02-Finance/Invoices-Out/{period}_invoices-out.csv", "required": true},
+        "suppliers": {"kind": "exact", "path": "workspace/03-Suppliers/Active/{period}_supplier-summary.csv", "required": false},
+        "inventory": {"kind": "glob", "pattern": "workspace/06-Operations/Inventory/{period}_inventory-*", "required": false},
+        "campaigns": {"kind": "glob", "pattern": "workspace/04-Marketing/Campaigns/{period}_campaign-*.md", "required": false}
+      }
+    },
+    "organize-files": {
+      "syntax": "/organize-files --plan-only",
+      "allowed_options": ["plan_only"],
+      "args": [],
+      "roles": {
+        "inbox": {"kind": "direct_files", "path": "workspace/08-Inbox", "exclude": ["CONTEXT.md"], "required": false}
+      },
+      "empty_status": "NO_OP"
+    },
+    "quotation": {
+      "syntax": "/quotation <customer-slug> <SKU> <quantity> <YYYY-MM-DD>",
+      "allowed_options": ["print_colors", "discount_request"],
+      "args": [{"name": "customer", "type": "slug"}, {"name": "sku", "type": "sku"}, {"name": "quantity", "type": "positive_int"}, {"name": "date", "type": "date"}],
+      "roles": {
+        "customer": {"kind": "first_unique", "paths": ["workspace/01-Customers/Active/{customer}/customer.md", "workspace/01-Customers/Prospects/{customer}/prospect.md"], "required": true},
+        "product_price": {"kind": "exact", "path": "workspace/06-Operations/product-price-list.md", "required": true},
+        "pricing_policy": {"kind": "exact", "path": ".thclaws/kms/pricing-policy.md", "required": true},
+        "finance_rules": {"kind": "exact", "path": ".thclaws/kms/finance-rules.md", "required": true},
+        "template": {"kind": "exact", "path": "templates/quotation-template.md", "required": true}
+      }
+    },
+    "close-month": {
+      "syntax": "/close-month <YYYY-MM>",
+      "args": [{"name": "period", "type": "period"}],
+      "roles": {
+        "bank": {"kind": "exact", "path": "workspace/02-Finance/Bank-Statements/{period}_bank-statement.csv", "required": true},
+        "invoices_out": {"kind": "exact", "path": "workspace/02-Finance/Invoices-Out/{period}_invoices-out.csv", "required": true},
+        "invoices_in": {"kind": "exact", "path": "workspace/02-Finance/Invoices-In/{period}_supplier-invoices-summary.csv", "required": true},
+        "receipts": {"kind": "glob", "pattern": "workspace/02-Finance/Receipts/{period}-??_receipt_*.md", "required": true},
+        "finance_rules": {"kind": "exact", "path": ".thclaws/kms/finance-rules.md", "required": true},
+        "supplier_summary": {"kind": "exact", "path": "workspace/03-Suppliers/Active/{period}_supplier-summary.csv", "required": false},
+        "sales": {"kind": "exact", "path": "workspace/07-Reports/Monthly/{period}_sales-summary.md", "required": false},
+        "inventory": {"kind": "glob", "pattern": "workspace/06-Operations/Inventory/{period}_inventory-*", "required": false}
+      }
+    }
+  }
+}

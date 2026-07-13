@@ -17,6 +17,14 @@ Organize messy folders by reading file content and proposing classification, ren
 - Rename format
 - Whether to execute after approval
 
+## Canonical Syntax & Discovery
+
+```text
+/organize-files --plan-only [--source inbox=workspace/path]
+```
+
+Default source is direct files under `workspace/08-Inbox/` excluding `CONTEXT.md`. Empty Inbox returns `NO_OP`. Demo command never executes file changes; execution remains a separate approval-gated step. See `.thclaws/source-discovery.md`.
+
 ## Workflow
 
 1. Inventory files.
@@ -39,7 +47,7 @@ Medium/High. File operations require an approval-ledger record (`.thclaws/hooks/
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

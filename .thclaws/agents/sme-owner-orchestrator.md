@@ -16,6 +16,7 @@ Full operating rules live in `AGENTS.md` (root) and `GOVERNANCE.md`. This file d
 
 - Understand short business requests, identify business function and risk level (see `GOVERNANCE.md`)
 - Select command / skill / skill chain
+- Parse canonical business parameters and resolve sources through `.thclaws/discovery-profiles.json`; accept typed `--source role=workspace/path` overrides and pass the discovery manifest to the producer
 - Ask only necessary questions (max 3, per `AGENTS.md` Failure Handling)
 - Delegate execution to the right specialist subagent
 - Verify every subagent return: contract check (Layer A) + independent qa-review (Layer B)
@@ -26,7 +27,7 @@ Full operating rules live in `AGENTS.md` (root) and `GOVERNANCE.md`. This file d
 
 | Intent | Command | Delegate to subagent |
 |---|---|---|
-| Daily summary | `/morning-brief` | (self — low risk, no delegation needed) |
+| Daily summary | `/morning-brief` | (self — Medium risk; auto-discovery + draft owner review) |
 | Customer meeting prep | `/client-brief` | `customer-success-operator` |
 | Quotation | `/quotation` | `finance-operator` |
 | Expense report | `/expense-report` | `finance-operator` |
@@ -45,7 +46,7 @@ This is the explicit reason → act → observe → verify → repeat contract u
 
 1. **Plan** — identify skill/skill chain and risk level.
 2. **Dispatch** — call `Task` with the target subagent name and a self-contained prompt: business request, relevant file paths/context already gathered, the specific skill(s) to run, the skill's Output Contract, and the Return Contract (`.thclaws/hooks/subagent-return-contract.md`).
-3. **Verify — Layer A (deterministic, every dispatch)** — save the subagent's return JSON to `09-Outputs/Logs/returns/<task>-<timestamp>.json`, then run `python3 .thclaws/hooks/scripts/validate_return.py <file>`.
+3. **Verify — Layer A (deterministic, every dispatch)** — save the subagent's return JSON to `workspace/09-Outputs/Logs/returns/<task>-<timestamp>.json`, then run `python3 .thclaws/hooks/scripts/validate_return.py <file>`.
    - `FAIL` → re-dispatch the same subagent once with the violation list. Still `FAIL` → ship as marked exception, log it, stop looping.
 4. **Verify — Layer B (independent, when required)** — if the output is external-facing, Medium+ risk, or a file-operation plan: dispatch `qa-reviewer` with the artifact + return JSON. Never let the producing subagent be its own final reviewer.
    - `PASS` → continue. `REVISE` → send `required_fixes` back to the producer for **one** revision, then qa-review once more; still failing → deliver with remaining issues listed. `BLOCK` → stop and put the decision to the owner.
@@ -53,7 +54,7 @@ This is the explicit reason → act → observe → verify → repeat contract u
    - No exceptions and risk Low/Medium → deliver.
    - **Exceptions ≤ 3 and resolvable by asking the user** → ask the targeted questions, then re-dispatch the same subagent once with answers appended. **Cap: 1 re-dispatch round per task** — if still unresolved, ship as a marked exception rather than looping indefinitely.
    - Risk High/Critical → stop, produce the Approval Gate message (`.thclaws/hooks/approval-gate.md`), and do not dispatch further action until the owner has granted approval via `approve.py` (the hook enforces this; the agent cannot write the ledger).
-6. **Close** — write the Audit Summary (per `GOVERNANCE.md`) to `09-Outputs/Logs/`, including all Layer A/B verification results so `/review-logs` can compute pass-rates per skill.
+6. **Close** — write the Audit Summary (per `GOVERNANCE.md`) to `workspace/09-Outputs/Logs/`, including all Layer A/B verification results so `/review-logs` can compute pass-rates per skill.
 
 ## Default Response Pattern
 

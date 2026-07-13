@@ -6,6 +6,7 @@
 ## Business Profile
 
 - Company name: บริษัท ไวแวค อินโนเวชัน จำกัด (VAVAC)
+- Naming convention: `VAVAC` คือชื่อแบรนด์/บริษัทใน Demo; `VVC` ใช้เป็น prefix ของ SKU และเลขเอกสาร
 - Business type: Consumer Goods — ขวดน้ำเก็บอุณหภูมิพรีเมียม (Premium Vacuum Insulated Bottle)
 - Main products/services:
   - ขวดน้ำเก็บอุณหภูมิ 3 ขนาด: 500ml (S), 750ml (M), 1,000ml (L)
@@ -17,7 +18,7 @@
   - Shopee, Lazada, TikTok Shop, Official Website
   - B2B sales team (คุณกิตติ)
 - Branches/locations: คลังกลาง 1 แห่ง (ทีมขนส่งนำโดยคุณธนา)
-- Monthly revenue range: 1.5 – 2,500,000 บาท
+- Monthly revenue range: 1,500,000–2,500,000 บาท
 - Key suppliers:
   - บจก. เอเชีย สตีล ซัพพลาย — เหล็กสแตนเลส SUS316 / SUS304
   - บจก. พรีเมียม แพ็คกิ้ง — กล่องแพ็คกิ้งพรีเมียม

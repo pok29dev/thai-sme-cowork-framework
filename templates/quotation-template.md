@@ -4,7 +4,10 @@
 **วันที่:** {{date}}  
 **ลูกค้า:** {{customer_name}}  
 **ผู้ติดต่อ:** {{contact_person}}  
-**อายุใบเสนอราคา:** {{validity_days}} วัน
+**อายุใบเสนอราคา:** {{validity_days}} วัน  
+**สถานะ:** DRAFT — NOT APPROVED FOR EXTERNAL USE  
+**Output version:** {{output_version}}  
+**Price/Policy source:** {{pricing_source_id}} / {{pricing_effective_date}}
 
 ## Scope
 
@@ -20,6 +23,12 @@
 **Discount:** {{discount}} บาท  
 **VAT:** {{vat}} บาท  
 **Grand Total:** {{grand_total}} บาท
+
+## Calculation Verification
+
+- Independent recalculation: {{calculation_verdict}}
+- Formula/policy version: {{formula_policy_version}}
+- Exceptions: {{calculation_exceptions}}
 
 ## Payment Terms
 
@@ -55,3 +64,15 @@
 - ระยะเวลาดำเนินการ:
 
 หากมีจุดใดต้องการปรับแก้ แจ้งได้เลยครับ/ค่ะ
+
+---
+
+## Internal Approval Summary — ห้ามแนบส่งลูกค้า
+
+- Decision needed: {{decision_needed}}
+- Exact output version/digest: {{output_version}} / {{artifact_digest}}
+- Recipient/channel: {{recipient}} / {{channel}}
+- Commercial exceptions: {{commercial_exceptions}}
+- Verification verdict: {{verification_verdict}}
+- Approver: {{approver}}
+- Approval status: PENDING

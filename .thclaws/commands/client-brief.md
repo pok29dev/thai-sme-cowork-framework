@@ -16,6 +16,14 @@ Prepare a 1-2 page flash brief before meeting a customer.
 - Meeting objective
 - Latest email/notes/quotation/invoice if available
 
+## Canonical Syntax & Discovery
+
+```text
+/client-brief <customer-slug> <as-of:YYYY-MM-DD> [--source role=workspace/path]
+```
+
+Demo: `/client-brief siam-wellness 2026-06-26`. Default roles are `customer_profile` (required) and `customer_history` (optional). Resolver: `resolve_command_sources.py client-brief ...`; common override rules: `.thclaws/source-discovery.md`.
+
 ## Ask If Missing
 
 1. ลูกค้าชื่ออะไร?
@@ -45,7 +53,7 @@ Medium. Do not expose internal notes externally without review.
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

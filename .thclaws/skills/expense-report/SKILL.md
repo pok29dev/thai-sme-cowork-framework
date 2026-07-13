@@ -23,6 +23,7 @@ Convert receipt and invoice files into structured expense report.
 - Expense categories
 
 ## Workflow
+0. Require the `expense-report` discovery manifest; typed source overrides replace role defaults and must be recorded in the report.
 1. Create file inventory.
 2. Extract date, vendor, document number, amount, VAT, total.
 3. Categorize by finance rules.

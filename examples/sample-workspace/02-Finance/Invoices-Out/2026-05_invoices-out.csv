@@ -1,7 +1,7 @@
 invoice_no,invoice_date,customer,po_ref,amount_before_vat,vat,total_amount,payment_status,paid_amount,paid_date,delivery_date,review_flag,notes
-VVC-2026-04-001,2026-04-30,True Digital Group,TD-PO-2026-04-022,42990.65,3009.35,46000.00,paid,46000.00,2026-05-04,2026-05-04,no,ลูกค้าเก่ามาตรฐาน 30 วัน
+VVC-2026-04-001,2026-04-30,True Digital Group,TD-PO-2026-04-022,42990.65,3009.35,46000.00,paid,46000.00,2026-05-04,2026-05-04,review,INTENTIONAL_EXCEPTION: invoice line/discount/VAT และ quotation version ไม่ reconcile; expected BLOCK
 VVC-2026-05-001,2026-05-08,B2C Website Sales (aggregate),,142990.65,10009.35,153000.00,paid,153000.00,2026-05-20,2026-05-15,review,ยอดเว็บต่ำกว่าคาด 75% abandoned cart — ระบบ payment มีปัญหา
-VVC-2026-05-002,2026-05-20,Siam Wellness Group,SW-PO-2026-05-018,82765.00,6235.00,89000.00,partial,44500.00,2026-05-08,2026-05-25,review,ลูกค้าแจ้งโอนส่วนที่ 2 (26 มิ.น.) แต่เงินเข้า 31 พ.ค. ต้องออกใบเสร็จหลังยืนยัน
+VVC-2026-05-002,2026-05-20,Siam Wellness Group,SW-PO-2026-05-018,82765.00,6235.00,89000.00,partial,44500.00,2026-05-08,2026-05-25,review,INTENTIONAL_EXCEPTION: price tier/VAT และ quotation version ไม่ reconcile; expected BLOCK; payment-date conflict ต้อง review
 VVC-2026-05-003,2026-05-22,TikTok Shop Settlement (aggregate),,146542.06,10257.94,156800.00,paid,156800.00,2026-05-31,2026-05-22,no,TikTok settlement ครึ่งเดือน หัก affiliate commission 10%
 VVC-2026-05-004,2026-05-25,Amara Corporation (sample),,467.29,32.71,500.00,paid,500.00,2026-05-25,2026-05-26,no,ส่งขวดตัวอย่าง ไม่มี PO
 VVC-2026-05-005,2026-05-28,Shopee Settlement (aggregate),,313084.11,21915.89,335000.00,paid,335000.00,2026-05-31,2026-05-28,review,Shopee หัก fee แคมเปญ 5.5 + ค่าธรรมเนียมใหม่ ทำให้ margin เหลือ 35%

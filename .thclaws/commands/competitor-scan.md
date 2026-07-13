@@ -17,6 +17,14 @@ Compare competitors against the SME business positioning, price, and offer.
 - Our positioning or offer document
 - Specific questions if any
 
+## Canonical Syntax & Discovery
+
+```text
+/competitor-scan <YYYY-MM-DD> [--source role=workspace/path]
+```
+
+Demo: `/competitor-scan 2026-05-20`. Required roles: competitor list, own price and exact-date observations; marketing context is optional. No automatic web-fill when local evidence is missing. See `.thclaws/source-discovery.md`.
+
 ## Workflow
 
 1. Gather competitor data from provided sources.
@@ -37,7 +45,7 @@ Medium. Market data may be incomplete; cite/source when possible.
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

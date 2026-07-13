@@ -1,43 +1,45 @@
 # Example User Requests
 
+> **REQUEST LANGUAGE EXAMPLES:** ใช้ศึกษาวิธีสั่งงานและใช้ canonical `workspace/...` paths แล้ว สำหรับ executable fixtures, dates และ expected controls ให้ยึด `DEMO-SCENARIOS.md` เป็น source of truth
+
 ## Morning Brief
 
 ```text
-/morning-brief สรุปงานวันนี้จากอีเมล ปฏิทิน และโน้ตในโฟลเดอร์ Daily
+/morning-brief 2026-06-26 08:30
 ```
 
 ## Client Brief
 
 ```text
-/client-brief ลูกค้า บริษัท ABC เตรียม brief 1 หน้า ก่อนเข้าประชุมเรื่องต่อสัญญา
+/client-brief siam-wellness 2026-06-26
 ```
 
 ## Quotation
 
 ```text
-/quotation ทำใบเสนอราคาให้บริษัท ABC สำหรับบริการ AI Agent Setup ราคา 120,000 บาท ลด 10% ชำระ 50% ก่อนเริ่มงาน 50% หลังส่งมอบ
+/quotation amara-corp VVC-S-BLK 200 2026-06-26 --print-colors 1
 ```
 
 ## Expense Report
 
 ```text
-/expense-report อ่านใบเสร็จใน 02-Finance/Receipts/2026-05 แล้วสร้างตารางค่าใช้จ่าย แยกหมวด และ flag รายการเกิน 15,000 บาท
+/expense-report 2026-05
 ```
 
 ## Month Close
 
 ```text
-/close-month ปิดบัญชีเดือน 2026-05 จาก statement, invoices, receipts ในโฟลเดอร์ Finance สร้าง reconciliation และ P&L draft
+/close-month 2026-05
 ```
 
 ## Competitor Scan
 
 ```text
-/competitor-scan เทียบคู่แข่ง 5 รายกับ price list ของเรา ดูราคา package และ promotion ที่เปลี่ยนไป
+/competitor-scan 2026-05-20
 ```
 
 ## Organize Files
 
 ```text
-/organize-files อ่านไฟล์ใน 08-Inbox แล้วเสนอแผนย้ายและ rename โดยยังไม่ต้องทำจริงจนกว่าจะอนุมัติ
+/organize-files --plan-only
 ```

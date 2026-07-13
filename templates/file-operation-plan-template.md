@@ -31,7 +31,7 @@
 ```json
 {
   "operations": [
-    {"op": "move", "old": "08-Inbox/a.pdf", "new": "03-Suppliers/a.pdf", "approved": false}
+    {"op": "move", "old": "workspace/08-Inbox/a.pdf", "new": "workspace/03-Suppliers/a.pdf", "approved": false}
   ]
 }
 ```

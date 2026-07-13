@@ -6,7 +6,7 @@ wired in `.thclaws/settings.json` (matcher: `Bash|Write|Edit|mcp__.*`).
 v2 policy summary:
 
 - **Default-deny Bash** — each command segment must be a read-only allowlisted
-  command, write only inside `09-Outputs/`, or carry an approval. Inline
+  command, write only inside `workspace/09-Outputs/`, or carry an approval. Inline
   interpreters (`python -c`, `bash -c`, `eval`, ...) need `opaque_execution`.
 - **MCP coverage** — `mcp__*` tools with send/write verbs need approval
   (`send_external_email` / `mcp_write_action`); unknown verbs are treated as writes.
@@ -20,7 +20,7 @@ v2 policy summary:
 ## Trigger Conditions
 
 - external send (Bash mail patterns AND mcp send/message/post tools)
-- file move/rename/delete/overwrite outside `09-Outputs/`
+- file move/rename/delete/overwrite outside `workspace/09-Outputs/`
 - bulk operation
 - opaque execution (inline interpreter code)
 - finance/legal/tax/HR finalization
@@ -57,7 +57,7 @@ substring (`'*'` requires an extra interactive confirmation — avoid it).
    the record expired — re-check with the owner; don't loop blindly.
 4. Execute only approved scope; for file plans run
    `verify_file_plan.py --pre` before and `--post` after.
-5. Create operation log in `09-Outputs/Logs/`; report exceptions.
+5. Create operation log in `workspace/09-Outputs/Logs/`; report exceptions.
 
 ## Known Residual Risks (documented, not hidden)
 

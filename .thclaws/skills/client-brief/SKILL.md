@@ -23,6 +23,7 @@ Prepare a practical flash brief before meeting a customer.
 - Available emails, notes, quotation, invoice data
 
 ## Workflow
+0. Require the orchestrator's source-discovery manifest (`client-brief` profile); do not search outside selected sources or treat missing optional history as proof of absence.
 1. Load customer profile.
 2. Summarize latest status.
 3. Extract open issues.

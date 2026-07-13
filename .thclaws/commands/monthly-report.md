@@ -18,6 +18,14 @@ Create monthly executive report for SME owner.
 - Inventory/operation data if available
 - Key issues from the month
 
+## Canonical Syntax & Discovery
+
+```text
+/monthly-report <YYYY-MM> [--source role=workspace/path]
+```
+
+Demo: `/monthly-report 2026-05`. Sales, bank and invoices-out are required; supplier, inventory and campaign evidence are optional and produce `PARTIAL` when absent. See `.thclaws/source-discovery.md`.
+
 ## Workflow
 
 1. Load monthly data.
@@ -39,7 +47,7 @@ Medium/High depending on data. Draft for management review.
 
 ## Standard Log
 
-After workflow completion, create a summary in `09-Outputs/Logs/`:
+After workflow completion, create a summary in `workspace/09-Outputs/Logs/`:
 
 - Inputs used
 - Outputs created

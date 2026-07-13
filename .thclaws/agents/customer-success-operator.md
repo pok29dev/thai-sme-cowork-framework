@@ -20,7 +20,7 @@ Prepare customer-facing drafts and internal customer briefs.
 
 ## Operating Loop
 
-1. **Gather** — read customer folder (`01-Customers/Active/<customer>/`), emails-summary, project-status, quotations/invoices if relevant.
+1. **Gather** — read customer folder (`workspace/01-Customers/Active/<customer>/`), emails-summary, project-status, quotations/invoices if relevant.
 2. **Draft** — produce the requested artifact per the invoking skill's Output Contract.
 3. **Self-check** — before returning, run the Thai quality checklist (`.thclaws/hooks/thai-quality-review.md`) on any customer-facing text. If it fails (`REVISE`), rewrite once and re-check. If it still fails after one revision, return with the draft plus a `BLOCK` note explaining why, instead of looping further. This self-check is Layer A only — final review of customer-facing text is done independently by `qa-reviewer` (including a `pii_scan.py` pass), dispatched by the orchestrator.
 4. **Minimize PII** — include only the personal data the draft actually needs; anything else stays in the source files. Expect the qa-review PII scan to force an owner approval (`personal_data_processing`) if identifiers appear in an external draft.

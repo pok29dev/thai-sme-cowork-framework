@@ -7,7 +7,7 @@ human mapping table (see templates/file-operation-plan-template.md):
 
     {
       "operations": [
-        {"op": "move",   "old": "08-Inbox/a.pdf", "new": "03-Suppliers/a.pdf", "approved": true},
+        {"op": "move",   "old": "workspace/08-Inbox/a.pdf", "new": "workspace/03-Suppliers/a.pdf", "approved": true},
         {"op": "rename", "old": "b.pdf",          "new": "2026-07-01_b.pdf",   "approved": true},
         {"op": "delete", "old": "c.tmp",          "new": null,                 "approved": false}
       ]

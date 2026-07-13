@@ -15,7 +15,7 @@
     "personal_data_processing"
   ],
   "approval_ttl_minutes": 15,
-  "artifact_dir": "09-Outputs",
+  "artifact_dir": "workspace/09-Outputs",
   "close_month": {
     "checkpoint_after": "reconcile-bank",
     "max_checkpoint_redo_rounds": 1,
@@ -30,20 +30,39 @@
   "gatewayProxy": true,
   "halEnabled": false,
   "hooks": {
-    "fail_closed": false,
-    "permission_denied": null,
-    "post_compact": null,
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .thclaws/hooks/scripts/approval_gate.py"
+          }
+        ]
+      }
+    ],
+    "pre_tool_use": null,
     "post_tool_use": null,
     "post_tool_use_failure": null,
-    "pre_compact": null,
-    "pre_tool_use": null,
-    "session_end": null,
+    "permission_denied": null,
     "session_start": null,
-    "timeout_secs": null
+    "session_end": null,
+    "pre_compact": null,
+    "post_compact": null,
+    "timeout_secs": null,
+    "fail_closed": false
   },
   "imageToolsEnabled": false,
-  "log_dir": "09-Outputs/Logs",
-  "model": "gpt-5.4-mini",
+  "log_dir": "workspace/09-Outputs/Logs",
+  "morning_brief": {
+    "default_cutoff": "08:30",
+    "timezone": "Asia/Bangkok",
+    "mode": "draft",
+    "risk": "medium",
+    "local_source_roots": ["workspace/08-Inbox"],
+    "source_resolver": ".thclaws/hooks/scripts/resolve_morning_brief_sources.py"
+  },
+  "model": "ollama-cloud/deepseek-v4-pro",
   "package": "thai-sme-owner-cowork-framework",
   "permission_mode": "ask",
   "quality_review": {
@@ -52,6 +71,13 @@
     "independent_reviewer": "qa-reviewer",
     "max_revise_rounds": 1,
     "thai_business_output": true
+  },
+  "source_discovery": {
+    "profiles": ".thclaws/discovery-profiles.json",
+    "resolver": ".thclaws/hooks/scripts/resolve_command_sources.py",
+    "override_syntax": "--source role=workspace/path",
+    "override_behavior": "replace-role-default",
+    "allowed_override_root": "workspace"
   },
   "shellTabEnabled": false,
   "subagents": {
@@ -72,14 +98,14 @@
     "file_plan_verifier": ".thclaws/hooks/scripts/verify_file_plan.py",
     "max_contract_retry_rounds": 1,
     "pii_scanner": ".thclaws/hooks/scripts/pii_scan.py",
-    "qa_log_dir": "09-Outputs/Logs/qa",
+    "qa_log_dir": "workspace/09-Outputs/Logs/qa",
     "qa_review_required_for": [
       "external_facing",
       "medium_risk_and_above",
       "bulk_file_operation"
     ],
     "return_contract": ".thclaws/hooks/subagent-return-contract.md",
-    "returns_log_dir": "09-Outputs/Logs/returns"
+    "returns_log_dir": "workspace/09-Outputs/Logs/returns"
   },
   "version": "1.3.0",
   "workspaceVersion": 2

@@ -17,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-OUTPUT_DIR_PREFIX = "09-Outputs/"
+OUTPUT_DIR_PREFIX = "workspace/09-Outputs/"
 RISK_VALUES = {"low", "medium", "high", "critical"}
 STATUS_VALUES = {"ok", "exception", "blocked"}
 SELF_CHECK_VALUES = {"PASS", "REVISE", "BLOCK", "N/A"}
@@ -85,18 +85,19 @@ def validate(data, root: Path):
     if data["status"] == "ok" and data["exceptions"]:
         v.append("status='ok' but exceptions list is non-empty (use status='exception')")
 
-    # Artifacts must exist on disk.
+    output_root = (root / OUTPUT_DIR_PREFIX).resolve()
+
+    # Artifacts must exist on disk and use repository-relative paths.
     for a in data["artifacts"]:
-        p = root / a
+        p = (root / a).resolve()
         if not p.exists():
             v.append(f"artifact does not exist on disk: {a}")
 
     # files_written must stay inside the output area.
     for f in data["files_written"]:
-        norm = str(f).replace("\\", "/")
-        while norm.startswith("./"):
-            norm = norm[2:]
-        if not norm.startswith(OUTPUT_DIR_PREFIX):
+        try:
+            (root / f).resolve().relative_to(output_root)
+        except (ValueError, OSError):
             v.append(f"files_written outside {OUTPUT_DIR_PREFIX}: {f}")
 
     # Every artifact should be accounted for (written now or pre-existing input).
